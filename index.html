@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTIS · Estudo para a banca</title>
+<style>
+:root{
+  --navy:#14284b; --navy2:#1f3a68; --ink:#1b2333; --muted:#5b6578;
+  --bg:#f4f6fa; --card:#ffffff; --line:#dde3ec; --soft:#e9eef6;
+  --ok:#1e7a4c; --okbg:#e4f3ea; --bad:#b3362c; --badbg:#fbe9e7;
+  --fato:#14284b; --ent:#0f6b6b; --calc:#8a5a00; --prem:#9b2c4a;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.brand{padding:10px 16px 4px;font-weight:700;font-size:15px;letter-spacing:.04em}
+.brand small{font-weight:400;opacity:.75;letter-spacing:0}
+nav{display:flex;gap:4px;padding:2px 8px 8px;max-width:760px;margin:0 auto}
+nav button{flex:1 1 0;min-width:0;border:0;background:transparent;color:#cfd8ea;font:inherit;font-size:14px;padding:6px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;white-space:nowrap}
+nav button i{font-style:normal;font-size:19px;line-height:1.1}
+nav button.on{background:#fff;color:var(--navy);font-weight:700}
+#more{background:var(--navy2);padding:10px 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#more[hidden]{display:none}
+#more button{border:0;border-radius:12px;padding:14px 12px;font:inherit;font-size:16px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;text-align:left;cursor:pointer}
+#more button.on{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+section{display:none}
+section.on{display:block}
+h1{font-size:24px;line-height:1.25;margin:4px 0 12px;color:var(--navy)}
+h2{font-size:18px;margin:22px 0 10px;color:var(--navy)}
+h3{font-size:16px;margin:14px 0 6px;color:var(--navy)}
+p{margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.steps span{background:var(--soft);color:var(--navy);padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600}
+.steps i{color:var(--muted);font-style:normal}
+ol.pitch{padding-left:0;list-style:none;margin:0;counter-reset:p}
+ol.pitch li{counter-increment:p;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line)}
+ol.pitch li:first-child{border-top:0}
+ol.pitch li::before{content:counter(p);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.pitch b{color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:4px;color:#fff;vertical-align:1px;white-space:nowrap}
+.t-FATO{background:var(--fato)} .t-ENTREVISTA{background:var(--ent)} .t-CALC{background:var(--calc)} .t-PREMISSA{background:var(--prem)} .t-HIP{background:#5b4a8a}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:var(--muted)}
+/* Guia */
+details.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+details.mod summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;color:var(--navy);display:flex;gap:10px;align-items:center}
+details.mod summary::-webkit-details-marker{display:none}
+details.mod summary .n{flex:0 0 28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:14px}
+details.mod summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--muted)}
+details.mod[open] summary::after{content:"–"}
+details.mod[open] summary{border-bottom:1px solid var(--line)}
+.mod .body{padding:12px 16px 16px}
+.one{background:var(--soft);border-left:4px solid var(--navy);padding:10px 12px;border-radius:6px;margin-bottom:10px}
+.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+.mod ul{margin:0;padding-left:20px}
+.mod li{margin:6px 0}
+.say{border:1px dashed var(--navy2);padding:10px 12px;border-radius:8px;font-style:italic;color:var(--navy)}
+.qa{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.qa .q{font-weight:600}
+.ans{display:none;background:var(--okbg);border-radius:8px;padding:8px 10px;margin-top:6px}
+.ans.show{display:block}
+.btn{display:inline-block;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.sm{padding:7px 12px;font-size:14px;margin-top:6px}
+.btn:disabled{opacity:.4;cursor:default}
+table.mini{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+table.mini th{color:var(--muted);font-weight:600}
+/* Números */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table.nums{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.nums th{background:var(--navy);color:#fff;text-align:left;font-size:13px;padding:8px}
+table.nums td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top;font-size:14px}
+table.nums td.num{font-weight:700;color:var(--navy);white-space:nowrap}
+@media (max-width:640px){
+  table.nums thead{display:none}
+  table.nums,table.nums tbody,table.nums tr,table.nums td{display:block;width:100%}
+  table.nums{background:transparent;border:0}
+  table.nums tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:10px 12px}
+  table.nums td{border:0;padding:2px 0}
+  table.nums td.num{font-size:18px;white-space:normal}
+  table.nums td.src{color:var(--muted);font-size:14px}
+  table.nums td.src::before{content:"Fonte: ";font-weight:600}
+}
+/* Flashcards */
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--navy);width:0;transition:width .2s}
+.flip{perspective:1000px;cursor:pointer;margin-bottom:12px;user-select:none}
+.flip .in{position:relative;min-height:230px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);overflow:auto}
+.front{background:#fff}
+.back{background:var(--navy);color:#fff;transform:rotateY(180deg)}
+.face .cat{position:absolute;top:10px;left:14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.back .cat{color:#9fb3d6}
+.face .txt{font-size:18px;font-weight:600;text-align:center}
+.back .txt{font-weight:500;font-size:16px;text-align:left}
+.face .hint{position:absolute;bottom:8px;right:12px;font-size:12px;color:var(--muted)}
+.back .hint{color:#9fb3d6}
+.st{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px}
+.st.know{background:var(--okbg);color:var(--ok)} .st.rev{background:var(--badbg);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 auto;text-align:center}
+.btn.know{border-color:var(--ok);color:var(--ok)} .btn.rev{border-color:var(--bad);color:var(--bad)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+/* Banca */
+.bq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.bq .q{font-weight:600;color:var(--navy)}
+.bq .q small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-bottom:2px}
+/* Prova */
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 8px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:8px;padding:10px 12px;margin:4px 0 12px}
+.fb.ok{background:var(--okbg);color:var(--ok)} .fb.no{background:var(--badbg);color:var(--bad)}
+.score{font-size:40px;font-weight:800;color:var(--navy);text-align:center;margin:6px 0}
+.diff{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.warn{background:#fff7e0;border:1px solid #ecd9a0;border-radius:8px;padding:8px 10px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30px}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin:-6px 0 10px}
+@media (max-width:560px){
+  .brand{padding:8px 16px 2px;font-size:14px}
+  .brand small{display:none}
+  nav button{font-size:12px;padding:5px 0}
+  html{scroll-padding-top:90px}
+}
+/* ---------- Início: chamadas ---------- */
+.cta{display:grid;gap:10px;margin-top:14px}
+.btn.big{padding:15px 14px;font-size:18px;border-radius:12px;width:100%;text-align:center}
+.btn.play{background:#5a2ca0;border-color:#5a2ca0;color:#fff}
+/* ---------- animações ---------- */
+@keyframes slidein{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+/* ---------- Aprenda antes (stories) ---------- */
+.story{position:relative;border-radius:20px;color:#fff;min-height:min(64vh,520px);padding:34px 22px 34px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;box-shadow:0 8px 24px rgba(20,40,75,.18);outline:none}
+.segs{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px}
+.segs i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.segs i.done{background:#fff}
+.st-body{animation:slidein .35s ease-out both}
+.st-emoji{font-size:58px;line-height:1}
+.st-title{font-size:27px;font-weight:800;margin:12px 0 6px;line-height:1.2}
+.st-num{font-size:42px;font-weight:900;line-height:1.1;margin:8px 0 2px;letter-spacing:-.5px}
+.st-numl{font-size:16px;opacity:.9;margin-bottom:10px}
+.st-text{font-size:19px;line-height:1.5;margin-top:8px}
+.st-count{position:absolute;bottom:12px;right:16px;font-size:14px;opacity:.85}
+.st-hint{position:absolute;bottom:12px;left:16px;font-size:14px;opacity:.85}
+.st-nav{margin-top:12px}
+/* ---------- Glossário ---------- */
+.gl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.gl b{display:block;font-size:20px;color:var(--navy);margin-bottom:4px}
+.gl p{font-size:17px;margin:0}
+/* ---------- Jogo ---------- */
+.g-start{background:linear-gradient(160deg,#3d1a78,#6a2fb8);color:#fff;border-radius:22px;padding:28px 18px 24px;text-align:center;box-shadow:0 10px 30px rgba(61,26,120,.35)}
+.g-logo{font-size:60px;animation:pulse 2s ease-in-out infinite}
+.g-name{font-size:36px;font-weight:900;letter-spacing:-.5px}
+.g-start p{opacity:.92;font-size:17px}
+.g-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 18px}
+.g-dots span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:20px}
+.g-lbl{display:block;font-weight:700;font-size:18px;margin-bottom:4px}
+.g-start input{width:100%;font:inherit;font-size:22px;text-align:center;padding:14px;border:0;border-radius:12px;margin:4px 0 8px;color:#1b2333}
+.g-err{min-height:22px;font-weight:700;color:#ffd34d}
+.g-tip{font-size:15px!important;margin-top:14px}
+.gbtn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-size:21px;font-weight:900;background:#fff;color:#3d1a78;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;margin-top:18px;letter-spacing:.3px}
+.gbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.gbtn.y{background:#ffd34d;color:#2a1260}
+.gbtn.ghost{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;font-size:18px;margin-top:10px}
+.gbtn.big{font-size:28px;padding:20px}
+body.playing{overflow:hidden}
+.stage{position:fixed;inset:0;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,#3d1a78,#5a2ca0);color:#fff}
+.stage[hidden]{display:none}
+.stage.ok{background:linear-gradient(160deg,#1d6e3e,#2b9a58)}
+.stage.no{background:linear-gradient(160deg,#a32a30,#d0484d)}
+.stage-in{max-width:720px;margin:0 auto;padding:12px 16px 32px;min-height:100%;display:flex;flex-direction:column}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:16px}
+.g-ph{background:rgba(0,0,0,.2);padding:6px 12px;border-radius:99px}
+.g-sc{background:#fff;color:#3d1a78;padding:6px 12px;border-radius:99px}
+.g-x{border:0;background:rgba(0,0,0,.25);color:#fff;font:inherit;font-weight:800;font-size:16px;min-width:44px;height:40px;border-radius:99px;cursor:pointer;padding:0 12px}
+.g-center{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.g-prog{text-align:center;font-weight:700;opacity:.9;margin:14px 0 8px}
+.g-timer{display:flex;align-items:center;gap:10px}
+.tnum{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;color:#3d1a78;font-weight:900;display:grid;place-items:center;font-size:22px}
+.tnum.low{background:#ffd34d;color:#a32a30;animation:pulse .5s infinite}
+.tbar{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:#ffd34d;border-radius:99px}
+.tbar i.low{background:#ff7a7f}
+.g-q{background:#fff;color:#1b2333;border-radius:16px;padding:20px 16px;font-size:23px;font-weight:800;line-height:1.3;text-align:center;margin:16px 0;animation:slidein .4s ease-out both}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.ans-grid{grid-template-columns:1fr}}
+.ab{min-height:70px;border:0;border-radius:14px;color:#fff;font:inherit;font-size:19px;font-weight:800;text-align:left;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;animation:pop .35s ease-out both;line-height:1.25;transition:opacity .2s}
+.ab:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ab .lt{flex:0 0 38px;height:38px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:19px;font-weight:900}
+.ab:disabled{cursor:default}
+.ab.dim{opacity:.3}
+.ab.right{outline:4px solid #fff;outline-offset:2px}
+.a0{background:#d93a40}.a1{background:#2f6fe0}.a2{background:#a86b00}.a3{background:#23824a}
+.g-dots .a0,.g-dots .a1,.g-dots .a2,.g-dots .a3{color:#fff}
+.fb-big{font-size:72px;text-align:center;line-height:1;animation:pop .4s ease-out both}
+.fb-title{font-size:38px;font-weight:900;text-align:center;margin:8px 0}
+.fb-pts{align-self:center;font-size:22px;font-weight:800;background:rgba(0,0,0,.2);padding:6px 16px;border-radius:99px}
+.fb-streak{text-align:center;font-size:22px;font-weight:900;margin-top:12px;animation:pop .4s .15s ease-out both}
+.fb-card{background:#fff;color:#1b2333;border-radius:16px;padding:16px;margin-top:18px;font-size:18px;animation:slidein .35s .1s ease-out both}
+.fb-right{margin-bottom:8px}
+.fb-right b{color:#1d6e3e}
+.g-phase{text-align:center;animation:pop .4s ease-out both}
+.g-pn{font-weight:900;letter-spacing:2px;opacity:.9}
+.g-pe{font-size:64px;margin:6px 0}
+.g-pt{font-size:32px;font-weight:900;line-height:1.15}
+.g-pd{opacity:.9;margin-top:6px}
+.g-board{background:rgba(0,0,0,.2);border-radius:16px;padding:16px;text-align:center;margin-bottom:22px;animation:pop .4s ease-out both}
+.g-bt{font-weight:900;letter-spacing:2px;opacity:.9;font-size:14px}
+.g-big{font-size:40px;font-weight:900}
+.g-phs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:6px;opacity:.95}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 6px;min-height:250px}
+.pd{flex:0 1 110px;text-align:center}
+.pd .av{width:56px;height:56px;border-radius:50%;background:#fff;color:#3d1a78;font-weight:900;font-size:24px;display:grid;place-items:center;margin:0 auto 4px;animation:drop .7s .9s cubic-bezier(.3,1.5,.6,1) both;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pd .av.empty{visibility:hidden}
+.pd-n{font-weight:800;font-size:15px;min-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:pop .4s 1.4s both}
+.pd .blk{border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:34px;transform-origin:bottom;animation:rise .7s ease-out both}
+.pd.g .blk{height:150px;background:#e0a812;animation-delay:.3s}
+.pd.s .blk{height:110px;background:#9aa6b8;animation-delay:.15s}
+.pd.b .blk{height:80px;background:#c27a3e}
+.g-final{background:#fff;color:#1b2333;border-radius:16px;padding:16px;animation:slidein .4s 1.2s ease-out both}
+.g-final .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
+.g-final .stats b{display:block;font-size:24px;color:#3d1a78}
+.g-final .stats span{font-size:14px;color:var(--muted)}
+.g-final ul{padding-left:20px;margin:6px 0 0}
+.g-final li{margin:6px 0}
+.g-medal{text-align:center;font-size:24px;font-weight:900;margin:2px 0 12px}
+.g-copied{text-align:center;font-weight:700;min-height:24px;margin-top:8px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.podium{margin-bottom:14px}
+@media (max-height:760px){
+  .g-prog{margin:8px 0 6px}
+  .g-q{font-size:20px;padding:14px 12px;margin:10px 0}
+  .ans-grid{gap:8px}
+  .ab{min-height:56px;font-size:17px;padding:9px 12px}
+  .ab .lt{flex-basis:32px;height:32px;font-size:17px}
+  .fb-big{font-size:50px}
+  .fb-title{font-size:30px;margin:4px 0}
+  .fb-pts{font-size:19px}
+  .fb-streak{font-size:19px;margin-top:8px}
+  .fb-card{font-size:16.5px;padding:13px;margin-top:12px}
+  .gbtn{margin-top:12px;padding:14px;font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VANTIS · FLEURY R3 <small>· estudo para a banca</small></div>
+  <nav id="nav">
+    <button data-s="inicio" class="on"><i>🏠</i>Início</button>
+    <button data-s="aprenda"><i>📖</i>Aprenda</button>
+    <button data-s="jogo"><i>🎮</i>Jogo</button>
+    <button data-s="flash"><i>🃏</i>Cards</button>
+    <button data-s="banca"><i>🎤</i>Banca</button>
+    <button id="moreBtn" aria-expanded="false" aria-controls="more"><i>☰</i>Mais</button>
+  </nav>
+  <div id="more" hidden>
+    <button data-s="glossario">📚 Glossário</button>
+    <button data-s="guia">🧭 Guia de estudo</button>
+    <button data-s="numeros">🔢 Números</button>
+    <button data-s="prova">📝 Prova final</button>
+  </div>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<section id="inicio" class="on">
+  <h1>Quando o cliente vira concorrente: o Laboratório Conectado</h1>
+  <div class="card">
+    <h3>Como usar este site</h3>
+    <div class="steps"><span>1 📖 Aprenda antes</span><i>→</i><span>2 🎮 Jogo</span><i>→</i><span>3 🃏 Flashcards</span><i>→</i><span>4 🎤 Banca</span></div>
+    <p class="muted">Comece pela história do trabalho em 12 cartões. Depois jogue: 3 fases, 20 segundos por pergunta. Treine nos Flashcards e ensaie as respostas da Banca em voz alta. Glossário, Guia, Números e Prova final ficam em ☰ Mais.</p>
+    <div class="cta"><button class="btn big pri" data-s="aprenda">📖 Começar: Aprenda antes</button><button class="btn big play" data-s="jogo">🎮 Ir para o Jogo</button></div>
+    <div class="label">Rótulos do relatório</div>
+    <div class="legend">
+      <span><span class="tag t-FATO">FATO</span> dado publicado</span>
+      <span><span class="tag t-ENTREVISTA">ENTREVISTA</span> dito por executivos do Fleury</span>
+      <span><span class="tag t-CALC">CÁLCULO NOSSO</span></span>
+      <span><span class="tag t-PREMISSA">PREMISSA</span> a validar</span>
+      <span><span class="tag t-HIP">HIPÓTESE</span> leitura nossa</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Pitch de 60 segundos</h3>
+    <ol class="pitch">
+      <li><b>Sintoma.</b> O B2B do Fleury (22% da receita bruta) para de crescer quando perde um hospital grande: −0,6% em 2023 e +0,2% em 2025, enquanto o mercado de lab-to-lab cresce 11,1% ao ano.</li>
+      <li><b>Causa raiz.</b> O Fleury tem uma única oferta hospitalar, feita para o hospital de referência: o grande monta laboratório próprio e o médio compra do laboratório local mais barato.</li>
+      <li><b>Prova de Pernambuco.</b> Em 2024 o Fleury perdeu o Hospital de Câncer de Pernambuco: o local cobra R$ 4,11 pelo hemograma, contra R$ 11,51, e não pede obra nem 5 anos de contrato.</li>
+      <li><b>Solução.</b> O Laboratório Conectado: oferta própria para hospitais privados de 100 a 300 leitos que vivem de convênio, com posto pago pelo Fleury, preço em dois andares e contrato de 5 anos com multa e saída se o Fleury falhar no SLA.</li>
+      <li><b>Resultado.</b> No cenário realista, 12 hospitais em 3 anos, +2,7 pontos de crescimento do B2B no ano 3 e +3,5 em regime, o tamanho de uma saída como a do Sírio. O projeto cria R$ 7,3 milhões de valor (VPL a 18%), com TIR de 44%.</li>
+      <li><b>Primeiro passo.</b> Onda 1 no interior de SP e em MG, com 3 contratos nos meses 3 a 5 e portão de decisão no mês 9, que exige margem de pelo menos 15%, a que zera o VPL.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- APRENDA ANTES -->
+<section id="aprenda">
+  <h1>📖 Aprenda antes</h1>
+  <p class="muted">O trabalho em 12 cartões, como uma história. Toque à direita para avançar e à esquerda para voltar, ou deslize.</p>
+  <div class="story" id="story" tabindex="0" aria-live="polite">
+    <div class="segs" id="segs"></div>
+    <div class="st-body" id="stBody"></div>
+    <div class="st-hint" id="stHint"></div>
+    <div class="st-count" id="stCount"></div>
+  </div>
+  <div class="row st-nav"><button class="btn big" id="stPrev">‹ Voltar</button><button class="btn big pri" id="stNext">Avançar ›</button></div>
+</section>
+
+<!-- JOGO -->
+<section id="jogo">
+  <div id="jogoArea"></div>
+</section>
+
+<!-- GLOSSÁRIO -->
+<section id="glossario">
+  <h1>📚 Glossário</h1>
+  <p class="muted">Os termos do trabalho em 1 frase, para quem nunca ouviu falar.</p>
+  <div id="glossList"></div>
+</section>
+
+<!-- GUIA -->
+<section id="guia">
+  <h1>Guia de estudo</h1>
+  <p class="muted">7 módulos. Toque para abrir. Cada um tem "Em uma frase", pontos-chave, frase para a banca e 2 perguntas rápidas.</p>
+  <div id="mods"></div>
+</section>
+
+<!-- NÚMEROS -->
+<section id="numeros">
+  <h1>Números que não podemos errar</h1>
+  <p class="muted">Filtre por rótulo. No celular, cada número vira um cartão.</p>
+  <div class="chips" id="numChips"></div>
+  <table class="nums">
+    <thead><tr><th>Número</th><th>O que significa</th><th>De onde vem</th><th>Rótulo</th></tr></thead>
+    <tbody id="numBody"></tbody>
+  </table>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="flash">
+  <h1>Flashcards</h1>
+  <div class="chips" id="fcChips"></div>
+  <div class="fc-top"><span id="fcPos"></span><span id="fcStats"></span></div>
+  <div class="bar"><i id="fcBar"></i></div>
+  <div id="fcArea"></div>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn" id="fcPrev">← Anterior</button>
+    <button class="btn" id="fcShuf">Embaralhar</button>
+    <button class="btn" id="fcNext">Próximo →</button>
+  </div>
+  <div class="row">
+    <button class="btn know" id="fcKnow">✓ Já sei</button>
+    <button class="btn rev" id="fcRev">↻ Rever</button>
+  </div>
+  <p class="muted" style="margin-top:12px">Suas marcações ficam salvas neste aparelho. <button class="btn sm" id="fcReset">Zerar marcações</button></p>
+</section>
+
+<!-- BANCA -->
+<section id="banca">
+  <h1>Perguntas da banca</h1>
+  <p class="muted">Perguntas difíceis que diretores do Fleury fariam. Responda em voz alta antes de abrir a resposta modelo.</p>
+  <div id="bancaList"></div>
+</section>
+
+<!-- PROVA -->
+<section id="prova">
+  <h1>Prova final</h1>
+  <div id="provaArea"></div>
+</section>
+</main>
+<div id="stage" class="stage" hidden></div>
+<footer>Conteúdo exclusivamente do relatório completo VANTIS · Desafio Fleury · Rodada 3</footer>
+
+<script>
+/* ---------- utilidades ---------- */
+var TAGS={"FATO":"t-FATO","ENTREVISTA":"t-ENTREVISTA","CÁLCULO NOSSO":"t-CALC","PREMISSA":"t-PREMISSA","HIPÓTESE":"t-HIP"};
+function tag(t){return '<span class="tag '+TAGS[t]+'">'+t+'</span>';}
+function fmt(s){return s.replace(/\[(FATO|ENTREVISTA|CÁLCULO NOSSO|PREMISSA|HIPÓTESE)\]/g,function(m,t){return tag(t);});}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function $(id){return document.getElementById(id);}
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k));}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+/* ---------- navegação ---------- */
+var MORE=["glossario","guia","numeros","prova"];
+function closeMore(){$("more").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");}
+function show(id){
+  document.querySelectorAll("main section").forEach(function(s){s.classList.toggle("on",s.id===id);});
+  document.querySelectorAll("#nav button[data-s],#more button").forEach(function(x){x.classList.toggle("on",x.dataset.s===id);});
+  $("moreBtn").classList.toggle("on",MORE.indexOf(id)>-1);
+  closeMore(); window.scrollTo(0,0);
+  if(id==="flash"&&window.fitCard)fitCard();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-s]"); if(b){show(b.dataset.s);return;}
+  if(e.target.closest("#moreBtn")){var m=$("more");m.hidden=!m.hidden;$("moreBtn").setAttribute("aria-expanded",String(!m.hidden));return;}
+  if(!e.target.closest("#more"))closeMore();
+});
+
+/* ---------- GUIA ---------- */
+var MODS=[
+{t:"O sintoma e o indicador certo",
+ frase:"O B2B não está em queda: ele quebra toda vez que um hospital grande sai.",
+ pontos:[
+  "B2B = lab-to-lab (laboratórios mandam amostras para as centrais) + hospitais (o Fleury opera o laboratório dentro do hospital). São 22% da receita bruta e 55,5% dos exames do grupo. [FATO]",
+  "−0,6% em 2023 (fim do ciclo com a Rede D'Or). +0,2% em 2025 (saída do Sírio-Libanês, que montou laboratório próprio). +10,2% até set/2026, sem saída relevante. [FATO]",
+  "O contrato hospitalar pode ser encerrado sem multa (Formulário de Referência 2026, p.88). A próxima saída é questão de tempo. [FATO]",
+  "O Sírio rendia de R$ 60 a 100 milhões por ano (estimativa). Na receita do grupo, a perda é só 0,7% a 1,1%: régua errada. No crescimento do B2B, são −2,8 a −4,6 pontos: é a régua que usamos. [CÁLCULO NOSSO]",
+  "A receita por exame do B2B caiu de R$ 11,6 (2022) para R$ 9,6 (2025) [FATO]. Parecia o problema (hipótese H1), mas Yuri explicou que é deliberado: marcas de acesso dão volume e a premium dá margem. [ENTREVISTA]"],
+ banca:"\"Na receita do grupo, o Sírio parece 1%. No crescimento do B2B, ele apaga de 2,8 a 4,6 pontos: um ano inteiro de crescimento.\"",
+ qs:[["Qual indicador escolhemos para medir o problema?","Pontos de crescimento do B2B perdidos por saída. Explicam o ano parado; a receita do grupo esconde o impacto."],
+     ["Por que a queda da receita por exame não é o problema?","Porque é deliberada, segundo Yuri Souto Maior (Lab-to-Lab): marcas de acesso dão volume e diluem o custo, e a premium dá a margem."]]},
+{t:"Hipóteses, árvore, 5 porquês e causa raiz",
+ frase:"A oferta hospitalar do Fleury é única e feita para o hospital de referência: sem defesa contra quem tem caixa e sem preço para quem não tem.",
+ pontos:[
+  "Método: começamos com hipóteses e tentamos derrubá-las. A árvore MECE quebra a pergunta em ramos que não se sobrepõem e cobrem tudo; os cinco porquês descem até a causa raiz.",
+  "Jornada: H1 preço por exame (derrubada); H2 \"14 mil laboratórios sem apoio\" (derrubada); H3 hospitais que saem (confirmada); H4 virar sócio do hospital grande (descartada por factibilidade); H5 não repõe com hospitais médios (confirmada e base da solução).",
+  "Descartadas na árvore: volume (+18,4% em 9 meses de 2026), preço (cai por escolha) e laboratórios saindo (mercado +11,1% ao ano). O medo de concorrência dos laboratórios é agravante, não causa.",
+  "Confirmadas: os grandes saem e não voltam (Rede D'Or 2023, Sírio 2024); o Fleury não repõe com médios (Pernambuco 2024); o contrato sem multa é agravante.",
+  "Último porquê: a oferta hospitalar nunca foi segmentada. A lógica de marcas por preço só existe no lab-to-lab."],
+ banca:"\"A linha perde nas duas pontas: o hospital grande internaliza e o médio compra do laboratório local mais barato.\"",
+ qs:[["Quais hipóteses foram derrubadas, e por quê?","H1: a queda do preço é deliberada (Yuri). H2: os laboratórios já têm apoio de Diagnósticos do Brasil (mais de 10 mil parceiros) e do Álvaro, da Dasa (cerca de 7 mil)."],
+     ["Qual é a resposta ao quinto porquê?","A oferta hospitalar nunca foi segmentada: foi feita para hospitais de referência, e a lógica de marcas por preço só existe no lab-to-lab."]]},
+{t:"Por que este problema e não outro",
+ frase:"O que trava o B2B é a linha de hospitais; o hospital médio é onde a tendência joga a favor do Fleury.",
+ pontos:[
+  "Não o lab-to-lab: já cresce, já tem estratégia de marcas e já recebe investimento (R$ 41 milhões em dois anos, capacidade +30%). A CEO diz que ele rende acima da média do grupo. [FATO]",
+  "Crescer no lab-to-lab seria tirar cliente de concorrente: os \"14 mil laboratórios sem apoio\" não existem. Mesmo assim, a solução usa as centrais, as rotas e as marcas dele.",
+  "Não recuperar os grandes: saem por controle (\"olhar de dono\"), não por preço nem qualidade. É tendência: Sírio e Hapvida no Brasil, Labor Berlin na Alemanha, NHS na Inglaterra e Corewell, que manteve 49% na parceria com a Quest, nos EUA. [FATO]",
+  "Sim o hospital médio: está sem caixa (margem EBITDA Anahp de 14% para 9,45%), a terceirização cresce e o Fleury tem capacidade ociosa. E já sabemos por que perdemos ali: Pernambuco.",
+  "Matriz impacto × factibilidade (5 critérios da banca, notas de 0 a 10): Laboratório Conectado redesenhado 37, sociedade com o hospital 33, versão inicial 29. [CÁLCULO NOSSO]"],
+ banca:"\"Recomendar mudanças no lab-to-lab seria recomendar o que o Fleury já faz.\"",
+ qs:[["Por que não virar sócio do hospital grande?","É mais original, mas esbarra na imunidade tributária dos filantrópicos e em pedir a quem quer ser dono que aceite 49%. Fica como próximo passo para os grandes."],
+     ["Por que a versão redesenhada ganhou da inicial na matriz?","A inicial repetia a proposta de Pernambuco, e a banca diria \"já fazemos\". A redesenhada corrige cada causa da derrota: sobe a originalidade e a defesa sem perder factibilidade."]]},
+{t:"Benchmarks e o que o Fleury nos disse",
+ frase:"O modelo certo já existe, mas perdeu em Pernambuco por preço e condições de hospital premium.",
+ pontos:[
+  "Pernambuco (2024): o Fleury propôs área técnica 24h, rotina na central, mínimo de 5 anos e obra do hospital, com hemograma a R$ 11,51. Venceu a Consult Lab: R$ 4,11, 12 meses e saída sem multa com 30 dias de aviso. Outros concorrentes cobravam R$ 9,78 e R$ 8,50. [FATO]",
+  "Seis causas da derrota: 1) preço; 2) cliente errado (gestora de unidades do SUS, que paga R$ 3,29 pelo hemograma na tabela SUS); 3) sem estrutura local; 4) obra por conta do hospital; 5) 5 anos sem contrapartida; 6) oferta única. As causas 1, 3 e 5 são fato; o peso das causas 2 e 4 e a causa 6 são leitura nossa. [HIPÓTESE]",
+  "Outros casos: o Sírio internalizou com R$ 20 milhões; o Pardini opera dentro do Oncomed (252 leitos); a a+ assumiu os exames do Santa Virgínia; o NHS tem 29 redes; na Quest, a gestão hospitalar começa com margem de um dígito baixo. [FATO]",
+  "Yuri Souto Maior (Lab-to-Lab): o laboratório deixa de enviar quando preço, prazo ou qualidade analítica são lesados; o medo de o Fleury virar concorrente existe; o valor está na genômica e nas marcas de acesso e premium. [ENTREVISTA]",
+  "Alessandro (Lab-to-Lab): o laboratório sai por preço mais baixo do concorrente e cita inadimplência; o medo de concorrência não causa saída; o valor vem de qualidade, assessoria científica e integração com o prontuário. [ENTREVISTA]"],
+ banca:"\"O hospital médio compra preço, flexibilidade e presença local. Em Pernambuco, o Fleury ofereceu preço premium, obra do hospital e 5 anos de contrato.\"",
+ qs:[["Onde Yuri e Alessandro discordaram, e o que fizemos?","No medo de concorrência: Yuri diz que existe; Alessandro, que não causa saída. Tratamos como agravante, e a solução entra como parceira do hospital."],
+     ["Como sabemos por que o Fleury perdeu Pernambuco?","Os preços e os termos estão nos processos públicos da gestora. O peso de cada causa é leitura nossa: o mapa de preços não foi publicado."]]},
+{t:"A solução Laboratório Conectado",
+ frase:"Uma oferta própria para o hospital privado médio, construída para vencer exatamente onde Pernambuco perdeu.",
+ pontos:[
+  "Público: hospital privado com mais de 60% da receita de convênio; 100 a 300 leitos; perto de uma central e de uma rota do lab-to-lab; contrato vencendo em até 24 meses. Fora: Rede D'Or, Hapvida, Dasa e Unimeds com laboratório próprio.",
+  "Peças: posto de urgência enxuto (24h, só PS, UTI e centro cirúrgico, 3 tamanhos) + rotina na central pelas rotas do lab-to-lab.",
+  "Preço em dois andares: rotina e urgência com a marca de acesso, perto do preço local; especializado, genômica e anatomia patológica com a marca premium.",
+  "O Fleury paga o posto (cerca de R$ 1 milhão) e o hospital cede o espaço. Contrato de 5 anos com multa proporcional ao investimento não amortizado e saída sem multa se o Fleury falhar no SLA. Extras: painel para acreditação, médicos consultores e contingência.",
+  "Ondas: 1) interior de SP e MG (Brooklin e Vespasiano); 2) Sul e RJ (Porto Alegre, 2025); 3) Nordeste, por Recife (central prevista para 2026)."],
+ banca:"\"O local tem preço, mas não tem cardápio nem contingência. O grande tem caixa, mas não precisa de nós. Ocupamos o espaço entre os dois.\"",
+ qs:[["Por que 100 a 300 leitos?","Grande demais para o laboratório da esquina, pequeno demais para laboratório próprio: pela régua da São Camilo, o próprio só se paga entre 250 e 330 leitos."],
+     ["Quais três coisas só o Fleury combina?","A arquitetura de marcas do lab-to-lab, a rede de centrais e rotas (mais de 8 mil hospitais e laboratórios) e exames exclusivos de genômica."]]},
+{t:"Premissas, cenários e análise de investimento",
+ frase:"Cada premissa tem origem e grau de confiança; no cenário realista o projeto cria R$ 7,3 milhões de valor (VPL a 18%), e a margem do posto é a premissa mais frágil.",
+ pontos:[
+  "40 mil exames por mês por hospital (régua da São Camilo: 351 por leito/mês, cerca de 115 leitos) e R$ 13 por exame (proposta a Pernambuco: R$ 14,34, menos cerca de 10%). [PREMISSA]",
+  "Margem de contribuição do posto de 20%: sem comparável público, entre a Quest (um dígito baixo) e o EBITDA do grupo (25,8%); confiança baixa. Também: R$ 1 milhão por posto, 3, 4 e 5 contratos por ano e equipe de R$ 2,4 a 3,6 mi por ano. [PREMISSA]",
+  "Cenários no ano 3: pessimista 9 hospitais e +1,9 ponto; realista 12 e +2,7; otimista 18 e +4,3. [CÁLCULO NOSSO]",
+  "TMA de 18%: Selic de 13,75% mais cerca de 4 pontos de risco, acima do ROIC do Fleury (16,6%). Horizonte de 5 anos, sem valor residual. Teste de estresse com TMA de 21%. [PREMISSA]",
+  "Realista: VPL de R$ 7,3 mi, TIR de 44% e payback de 3,1 anos (3,6 descontado). Pessimista: VPL de −R$ 3,7 mi; otimista: +R$ 29,4 mi. Cada posto se paga em menos de 1 ano (0,9 ano descontado). A margem que zera o VPL é 14,7%. [CÁLCULO NOSSO]"],
+ banca:"\"A margem é nossa premissa mais frágil. A margem que zera o VPL é 14,7%; por isso o portão do mês 9 exige pelo menos 15%.\"",
+ qs:[["Por que a decisão é pelo VPL, e não pela TIR?","A TIR alta vem de um investimento pequeno e não mede o tamanho do ganho. O VPL mostra quanto valor o projeto cria acima da TMA."],
+     ["Por que o pessimista não se paga, se cada posto se paga rápido?","Pelo custo fixo da equipe: com poucos hospitais, preço baixo e margem de 15%, o programa não se paga em 5 anos (VPL de −R$ 3,7 mi)."]]},
+{t:"Plano de implementação, indicadores e riscos",
+ frase:"Onda 1 no interior de SP e em MG, 3 contratos nos meses 3 a 5 e portão de decisão no mês 9, com margem mínima de 15%.",
+ pontos:[
+  "Meses 1–2: lista-alvo, 3 tamanhos de posto, tabela em dois andares, contrato com SLA e multa (meta: 30 hospitais mapeados). Meses 3–5: 15 conversas, 3 contratos. Meses 5–8: postos em operação em até 90 dias.",
+  "Mês 9, portão: margem de pelo menos 15% (a que zera o VPL); prazo de urgência cumprido em 95%; preço da rotina até 10% acima do laboratório local. Meses 10–12: mais 4 contratos (7 no ano).",
+  "Indicadores: conversão de 1 em 3 propostas; margem de 15% no piloto e 20% na escala; SLA de 95%; rotina até 10% acima do local; especializado crescendo por trimestre; zero saídas antes do prazo.",
+  "Riscos: margem baixa (portão); marca de acesso enfraquecer a Fleury (marcas separadas por andar); atraso de pagamento (análise de crédito); local baixar o preço (SLA, contingência, cardápio, consultores); hospital vendido (multa).",
+  "Antes x depois (ano 3, realista): de 35 para 47 hospitais; de nenhum para 12 contratos com multa; R$ 59 mi de receita no ano 3 e R$ 75 mi em regime; VPL de R$ 7,3 mi."],
+ banca:"\"Abaixo de 15% de margem, o projeto destrói valor e deve parar. É isso que o portão do mês 9 verifica.\"",
+ qs:[["Quais os três critérios do portão do mês 9?","Margem de pelo menos 15% (a que zera o VPL); prazo de urgência cumprido em 95%; preço da rotina até 10% acima do laboratório local."],
+     ["Como respondemos ao risco de a marca de acesso enfraquecer a marca Fleury?","Marcas separadas por andar, como já acontece no lab-to-lab, e como o Fleury já fez com a a+ no Santa Virgínia."]]}
+];
+(function(){
+  var h="";
+  MODS.forEach(function(m,i){
+    h+='<details class="mod"><summary><span class="n">'+(i+1)+'</span>'+m.t+'</summary><div class="body">'+
+      '<div class="label">Em uma frase</div><div class="one">'+m.frase+'</div>'+
+      '<div class="label">Pontos-chave</div><ul>'+m.pontos.map(function(p){return "<li>"+fmt(p)+"</li>";}).join("")+'</ul>'+
+      '<div class="label">Frase para a banca</div><div class="say">'+m.banca+'</div>'+
+      '<div class="label">Perguntas rápidas</div>'+
+      m.qs.map(function(q){return '<div class="qa"><div class="q">'+q[0]+'</div><button class="btn sm" data-toggle>ver resposta</button><div class="ans">'+q[1]+'</div></div>';}).join("")+
+      '</div></details>';
+  });
+  $("mods").innerHTML=h;
+})();
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-toggle]"); if(!b)return;
+  var a=b.nextElementSibling; var on=a.classList.toggle("show");
+  b.textContent=on?(b.dataset.alt?"esconder resposta":"esconder resposta"):(b.dataset.label||"ver resposta");
+});
+
+/* ---------- NÚMEROS ---------- */
+var NUMS=[
+["+0,2%","Crescimento da receita B2B em 2025, ano da saída do Sírio-Libanês","Releases do Fleury","FATO"],
+["−0,6%","Crescimento da receita B2B em 2023, fim do ciclo com a Rede D'Or","Releases do Fleury","FATO"],
+["+10,2%","Crescimento do B2B em 2026 até setembro, sem saída relevante (volume de exames +18,4%)","Seção 3 (9 meses de 2026)","FATO"],
+["11,1% ao ano","Crescimento do mercado de apoio laboratorial (lab-to-lab)","Exame, 27/10/2025","FATO"],
+["22% e 55,5%","Peso do B2B: 22% da receita bruta e 55,5% dos exames do grupo","Resumo executivo","FATO"],
+["R$ 4,11 x R$ 11,51","Hemograma: Consult Lab (vencedora) x Fleury em Pernambuco","Proposta do Fleury (24/01/2024) e contratação da Consult Lab (mar/2025), portal da HCP Gestão","FATO"],
+["R$ 9,78 e R$ 8,50","Hemograma de outros concorrentes no mesmo processo de Pernambuco","Seção 7, caso Pernambuco","FATO"],
+["R$ 3,29","Hemograma na tabela do SUS (SIGTAP): quem recebe isso não paga preço de convênio","Seção 7, caso Pernambuco","FATO"],
+["2,8 vezes","Preço do Fleury em Pernambuco: \"2,8 vezes acima do concorrente\", nas palavras do relatório","R$ 11,51 ÷ R$ 4,11","CÁLCULO NOSSO"],
+["R$ 11,6 → R$ 9,6","Receita por exame do B2B de 2022 para 2025. Queda deliberada (hipótese H1, derrubada)","Releases; explicação de Yuri Souto Maior","FATO"],
+["R$ 60 a 100 mi","Receita anual estimada do contrato com o Sírio","Volume do hospital e preço hospitalar do Fleury","CÁLCULO NOSSO"],
+["−2,8 a −4,6 pontos","Crescimento do B2B perdido com a saída do Sírio","Perda do Sírio sobre o B2B de R$ 2,17 bi","CÁLCULO NOSSO"],
+["0,7% a 1,1%","A mesma perda medida na receita do grupo (R$ 9 bi): parece irrelevante, régua errada","Perda do Sírio sobre R$ 9 bi","CÁLCULO NOSSO"],
+["R$ 2,17 bi","Receita do B2B usada como base de comparação","9 meses de 2026 anualizados (Release 3T26)","CÁLCULO NOSSO"],
+["25,8%","Margem EBITDA média do grupo (EBITDA de R$ 2,1 bi)","Seção 3, tabela das réguas","FATO"],
+["R$ 20 milhões","Investimento do Sírio no laboratório próprio (450 a 500 mil exames por mês)","Exame e Medicina S/A","FATO"],
+["10 mil e 7 mil","Parceiros de Diagnósticos do Brasil (mais de 10 mil) e do Álvaro, da Dasa (cerca de 7 mil): os laboratórios já têm apoio (H2 derrubada)","Sites e entrevistas das empresas","FATO"],
+["R$ 41 milhões","Investidos no lab-to-lab em dois anos (capacidade +30%)","Exame, 27/10/2025","FATO"],
+["351 exames por leito/mês","Régua de volume por leito","São Camilo: 6,2 milhões de exames em 2 anos em 736 leitos","CÁLCULO NOSSO"],
+["250 a 330 leitos","Faixa em que um laboratório próprio passa a se pagar","Régua da São Camilo","CÁLCULO NOSSO"],
+["40 mil exames/mês","Volume por hospital (cerca de 115 leitos, o piso do público)","Régua da São Camilo; confiança média","PREMISSA"],
+["R$ 14,34","Preço médio por exame na proposta a Pernambuco","R$ 1.531.930 ÷ 106.810 exames","CÁLCULO NOSSO"],
+["R$ 13 por exame","Preço médio da premissa (cerca de 10% abaixo de R$ 14,34, pela marca de acesso)","Proposta do Fleury a Pernambuco; confiança média","PREMISSA"],
+["20%","Margem de contribuição do posto (15% pessimista, 25% otimista). A premissa mais frágil","Entre a Quest (um dígito baixo) e o EBITDA do grupo (25,8%); confiança baixa","PREMISSA"],
+["R$ 1 milhão por posto","Investimento do Fleury em equipamentos e montagem","Hapvida: R$ 5 mi por um laboratório completo; o posto é cerca de um quinto","PREMISSA"],
+["3, 4 e 5 por ano","Ritmo de novos contratos no cenário realista","Carteira foi de 21 hospitais (2022) a mais de 40 (2024); confiança alta","PREMISSA"],
+["R$ 2,4 a 3,6 mi/ano","Custo da equipe dedicada (4 a 6 pessoas)","Gerente, comercial, implantação, TI, jurídico","PREMISSA"],
+["18% ao ano","TMA: retorno mínimo exigido do projeto (teste de estresse a 21%)","Selic de 13,75% + cerca de 4 pontos de prêmio de risco","PREMISSA"],
+["16,6%","ROIC do Fleury em 2025: a TMA de 18% fica acima dele","Formulário de Referência 2026","FATO"],
+["12 hospitais no ano 3","Cenário realista (9 pessimista, 18 otimista)","Tabela de três cenários","CÁLCULO NOSSO"],
+["+2,7 pontos","Crescimento do B2B adicionado no ano 3, realista (+3,5 em regime)","Tabela de três cenários","CÁLCULO NOSSO"],
+["R$ 59 mi / R$ 75 mi","Receita adicional no ano 3 / em regime, cenário realista","Tabela de três cenários","CÁLCULO NOSSO"],
+["R$ 7,3 mi","VPL do cenário realista a 18% (−R$ 3,7 mi pessimista; +R$ 29,4 mi otimista)","Análise de projeto, horizonte de 5 anos","CÁLCULO NOSSO"],
+["R$ 6,0 mi","VPL realista com a TMA de 21%: a decisão não muda","Teste de estresse","CÁLCULO NOSSO"],
+["44% ao ano","TIR do cenário realista (85% no otimista; negativa no pessimista)","Análise de projeto","CÁLCULO NOSSO"],
+["3,1 e 3,6 anos","Payback simples e descontado do programa, realista (o pessimista não se paga em 5 anos)","Análise de projeto","CÁLCULO NOSSO"],
+["14,7%","Margem do posto que zera o VPL no realista: por isso o portão exige 15%","Análise de projeto","CÁLCULO NOSSO"],
+["R$ 1,25 mi","Margem de contribuição de um posto por ano, realista (R$ 0,86 mi pessimista; R$ 1,68 mi otimista)","Análise de um posto isolado","CÁLCULO NOSSO"],
+["0,9 ano","Payback descontado de um posto, realista (1,4 ano pessimista; 0,7 otimista)","Análise de um posto isolado","CÁLCULO NOSSO"],
+["R$ 12 milhões","Capital em postos em três anos (cerca de)","Seção 14","CÁLCULO NOSSO"],
+["R$ 11 mi = 0,5%","Resultado anual em regime (realista) e seu peso no EBITDA do grupo","Leitura honesta, seção 12","CÁLCULO NOSSO"],
+["37 x 33 x 29","Notas na matriz impacto × factibilidade: Laboratório Conectado redesenhado x sociedade com o hospital x versão inicial","Seção 9 (5 critérios da banca, 0 a 10)","CÁLCULO NOSSO"],
+["14% → 9,45%","Margem EBITDA dos hospitais Anahp: hospital médio sem caixa","Anahp (Observatório)","FATO"],
+["25% → 30%","Exames terceirizados, de 2018 para 2024","Exame, 27/10/2025","FATO"],
+["84 milhões/ano","Capacidade nova de exames (central do Brooklin)","Exame, 27/10/2025","FATO"],
+["35 → 47","Hospitais na carteira hoje x ano 3 (12 médios). O relatório também diz que a carteira passou de 40 hospitais em 2024","Seção 12, antes e depois","CÁLCULO NOSSO"]
+];
+var numFilter="Todos";
+function renderNums(){
+  var cats=["Todos","FATO","ENTREVISTA","CÁLCULO NOSSO","PREMISSA","HIPÓTESE"].filter(function(c){return c==="Todos"||NUMS.some(function(r){return r[3]===c;});});
+  $("numChips").innerHTML=cats.map(function(c){
+    var n=c==="Todos"?NUMS.length:NUMS.filter(function(r){return r[3]===c;}).length;
+    return '<button class="chip'+(c===numFilter?" on":"")+'" data-c="'+c+'">'+c+' ('+n+')</button>';}).join("");
+  $("numBody").innerHTML=NUMS.filter(function(r){return numFilter==="Todos"||r[3]===numFilter;}).map(function(r){
+    return '<tr><td class="num">'+r[0]+'</td><td>'+r[1]+'</td><td class="src">'+r[2]+'</td><td>'+tag(r[3])+'</td></tr>';}).join("")||
+    '<tr><td colspan="4" class="muted">O relatório não traz números com o rótulo ENTREVISTA: a entrevista explica o "porquê" (ex.: a queda da receita por exame é deliberada).</td></tr>';
+}
+$("numChips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;numFilter=b.dataset.c;renderNums();});
+renderNums();
+
+/* ---------- FLASHCARDS ---------- */
+var CARDS=[
+// Números
+["N","Crescimento do B2B em 2025?","+0,2%. Ano da saída do Sírio-Libanês (nov/2024)."],
+["N","Crescimento do B2B em 2023?","−0,6%. Fim do ciclo com a Rede D'Or."],
+["N","Crescimento do B2B em 2026 até setembro?","+10,2%, sem saída relevante. Volume de exames +18,4%."],
+["N","Quanto cresce o mercado de lab-to-lab?","11,1% ao ano."],
+["N","Hemograma em Pernambuco: local x Fleury?","R$ 4,11 (Consult Lab) x R$ 11,51 (Fleury): 2,8 vezes acima. Outros concorrentes cobravam R$ 9,78 e R$ 8,50."],
+["N","Hemograma na tabela do SUS?","R$ 3,29. Por isso uma gestora de unidades do SUS não paga preço de convênio."],
+["N","Peso do B2B no Fleury?","22% da receita bruta e 55,5% dos exames do grupo."],
+["N","Régua da São Camilo?","351 exames por leito ao mês (6,2 milhões de exames em 2 anos, 736 leitos)."],
+["N","Volume por hospital na premissa?","40 mil exames por mês: um hospital de cerca de 115 leitos, o piso do público."],
+["N","Preço médio por exame na premissa?","R$ 13. Vem de R$ 14,34 (proposta a Pernambuco), reduzido cerca de 10% pela marca de acesso."],
+["N","Margem de contribuição do posto?","20% no realista (15% pessimista, 25% otimista). É a premissa mais frágil."],
+["N","Investimento por posto?","Cerca de R$ 1 milhão, pago pelo Fleury (equipamentos e montagem)."],
+["N","Hospitais no ano 3 nos três cenários?","9 (pessimista), 12 (realista), 18 (otimista)."],
+["N","Pontos de crescimento do B2B, cenário realista?","+2,7 no ano 3 e +3,5 em regime."],
+["N","Efeito da saída do Sírio no B2B?","−2,8 a −4,6 pontos de crescimento (receita de R$ 60 a 100 mi por ano, estimativa)."],
+["N","VPL e TIR no cenário realista?","VPL de R$ 7,3 milhões a 18% e TIR de 44% ao ano. Pessimista: VPL de −R$ 3,7 mi; otimista: +R$ 29,4 mi."],
+["N","TMA usada e ROIC do Fleury?","TMA de 18% (Selic de 13,75% + cerca de 4 pontos). ROIC do Fleury: 16,6% em 2025."],
+["N","Payback do programa, realista?","3,1 anos (simples) e 3,6 anos (descontado). O pessimista não se paga em 5 anos."],
+["N","Payback de um posto?","Menos de 1 ano: 0,9 ano descontado no realista (1,4 pessimista; 0,7 otimista). Margem de cerca de R$ 1,25 mi por ano."],
+["N","Margem que zera o VPL?","14,7% no realista. Por isso o portão do mês 9 exige pelo menos 15%."],
+["N","Capital total?","Cerca de R$ 12 milhões em postos, em três anos."],
+["N","Margem dos hospitais Anahp?","Margem EBITDA caiu de 14% para 9,45%: o hospital médio está sem caixa."],
+["N","Terceirização dos exames?","Subiu de 25% (2018) para 30% (2024)."],
+["N","Resultado anual em regime (realista) e peso no EBITDA?","R$ 11 milhões por ano, 0,5% do EBITDA. O valor está na diversificação."],
+["N","Receita adicional, cenário realista?","R$ 59 mi no ano 3 e R$ 75 mi em regime."],
+["N","Notas da matriz impacto × factibilidade?","Laboratório Conectado redesenhado 37, sociedade com o hospital 33, versão inicial 29 (de 0 a 50)."],
+// Conceitos
+["C","O que é o B2B do Fleury?","Duas operações: lab-to-lab (laboratórios mandam amostras às centrais) e hospitais (o Fleury opera o laboratório dentro do hospital)."],
+["C","O que é árvore de problemas (MECE)?","Uma pergunta quebrada em ramos que não se sobrepõem e cobrem todas as causas. Cada hipótese é testada com dados."],
+["C","Qual é a jornada das hipóteses?","H1 preço (derrubada); H2 14 mil laboratórios sem apoio (derrubada); H3 hospitais que saem (confirmada); H4 sócio do hospital grande (descartada); H5 não repõe com médios (confirmada)."],
+["C","Qual é a causa raiz?","A oferta hospitalar é única e feita para o hospital de referência: sem defesa contra quem tem caixa e sem preço para quem não tem."],
+["C","O que é o Laboratório Conectado?","Oferta própria do Fleury para hospitais privados de 100 a 300 leitos que vivem de convênio."],
+["C","O que é o posto de urgência enxuto?","Dentro do hospital, 24h, só para PS, UTI e centro cirúrgico. Três tamanhos: até 150, 150 a 250 e 250 a 300 leitos."],
+["C","O que é a rotina na central?","Exames de rotina coletados no hospital e levados pelas rotas diárias do lab-to-lab até a central mais próxima."],
+["C","O que é o preço em dois andares?","Rotina e urgência com a marca de acesso (perto do preço local); especializado, genômica e anatomia patológica com a marca premium."],
+["C","O que é o contrato com troca justa?","5 anos com multa proporcional ao investimento não amortizado; saída sem multa para o hospital se o Fleury falhar no SLA."],
+["C","O que é o portão de decisão?","Mês 9, pela diretoria executiva. Metas: margem de pelo menos 15% (a que zera o VPL), prazo de urgência em 95% e rotina até 10% acima do local."],
+["C","Quais as três ondas?","1) Interior de SP e MG; 2) Sul e Rio de Janeiro; 3) Nordeste, começando por Recife."],
+["C","Marca de acesso x marca premium?","Acesso: barata e de alto volume, dilui o custo fixo. Premium: alta complexidade e mais margem. Convivem na mesma estrutura."],
+["C","Que serviços o laboratório local não tem?","Painel de indicadores para acreditação, médicos consultores e contingência pela central."],
+["C","O que significam os 5 rótulos?","FATO = dado publicado. ENTREVISTA = dito por executivos do Fleury. CÁLCULO NOSSO. PREMISSA = a validar. HIPÓTESE = leitura nossa."],
+["C","Quem fica fora do público-alvo?","Rede D'Or, Hapvida, Dasa e Unimeds com laboratório próprio. E gestoras de unidades do SUS."],
+["C","O que é VPL?","Quanto o projeto cria de valor, em reais de hoje, além da TMA. No realista: R$ 7,3 milhões."],
+["C","O que é TIR?","O retorno do projeto, em % ao ano. No realista: 44%. Não mede o tamanho do ganho."],
+["C","O que é TMA?","Taxa mínima de atratividade: o retorno mínimo que o projeto precisa dar. Aqui: 18% ao ano."],
+["C","Payback simples x descontado?","Tempo para o dinheiro investido voltar; o descontado considera o custo do dinheiro (a TMA)."],
+// Por quês
+["P","Por que não o lab-to-lab?","Já cresce, já tem estratégia de marcas e recebeu R$ 41 milhões em dois anos. Mudar ali seria recomendar o que o Fleury já faz."],
+["P","Por que não recuperar os hospitais grandes?","Eles saem por controle (prazo, dados, ensino), não por preço nem qualidade. É tendência em vários países."],
+["P","Por que não virar sócio do hospital grande?","Imunidade tributária dos filantrópicos e pedir a quem quer ser dono que aceite 49%. Fica como próximo passo para os grandes."],
+["P","Por que os \"14 mil laboratórios sem apoio\" não são oportunidade?","Eles não existem: Diagnósticos do Brasil e Álvaro, da Dasa, já os atendem. Crescer ali vira guerra de preço."],
+["P","Por que não o ticket médio?","A queda é intencional: marcas de acesso diluem o custo fixo."],
+["P","Por que o hospital médio?","Está sem caixa, a terceirização cresce, o Fleury tem capacidade ociosa e já sabemos por que perde ali (Pernambuco)."],
+["P","Por que o Fleury perdeu Pernambuco?","Seis causas: preço, cliente errado, sem estrutura local, obra do hospital, 5 anos sem contrapartida e oferta única. O peso de cada uma é leitura nossa (HIPÓTESE)."],
+["P","Por que 100 a 300 leitos?","Grande demais para o laboratório da esquina, pequeno demais para o próprio (que só se paga entre 250 e 330 leitos)."],
+["P","Por que só onde há central e rota?","A rotina sai barata e chega rápido. Corrige a falta de estrutura local."],
+["P","Por que é do Fleury, e não genérico?","Só ele combina arquitetura de marcas, rede de centrais e rotas (a mesma que atende mais de 8 mil hospitais e laboratórios) e exames exclusivos de genômica."],
+["P","Por que agora?","Margem Anahp de 14% para 9,45%, terceirização de 25% para 30%, Brooklin ocioso, centrais de Porto Alegre (2025) e Recife (2026), saída do Sírio recente."],
+["P","Por que o crescimento é sustentável?","Diversifica, protege (multa), retém pelo SLA, acompanha a tendência e alimenta o lab-to-lab."],
+["P","Por que receita do grupo é a régua errada?","O Sírio parece 0,7% a 1,1% da receita, mas apaga 2,8 a 4,6 pontos do crescimento do B2B."],
+["P","Por que TMA de 18%?","Selic de 13,75% mais cerca de 4 pontos de risco de negócio novo. Fica acima do ROIC do Fleury (16,6%): só passa se render mais que o grupo."],
+["P","Por que decidir pelo VPL, e não pela TIR?","A TIR alta vem de um investimento pequeno e não mede o tamanho do ganho."],
+["P","Por que o portão exige 15% de margem?","É a margem que zera o VPL (14,7%): abaixo disso, o projeto destrói valor e deve parar."]
+];
+var CATN={N:"Números",C:"Conceitos",P:"Por quês"};
+var fcStatus=store("vantis_fc2")||{};
+var fcCat="T", fcOnlyRev=false, fcOrder=CARDS.map(function(_,i){return i;}), fcIdx=0;
+function fcList(){return fcOrder.filter(function(i){return (fcCat==="T"||CARDS[i][0]===fcCat)&&(!fcOnlyRev||fcStatus[i]==="rev");});}
+function renderFc(){
+  var chips=[["T","Todos"],["N","Números"],["C","Conceitos"],["P","Por quês"]];
+  var nRev=Object.keys(fcStatus).filter(function(k){return fcStatus[k]==="rev";}).length;
+  $("fcChips").innerHTML=chips.map(function(c){return '<button class="chip'+(fcCat===c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>';}).join("")+
+    '<button class="chip'+(fcOnlyRev?" on":"")+'" data-rev="1">Só "rever" ('+nRev+')</button>';
+  var L=fcList();
+  var known=L.filter(function(i){return fcStatus[i]==="know";}).length;
+  if(!L.length){
+    $("fcArea").innerHTML='<div class="card empty">'+(fcOnlyRev?'Nenhum cartão marcado como "rever" neste filtro. Bom sinal!':'Nenhum cartão aqui.')+'</div>';
+    $("fcPos").textContent="0/0";$("fcStats").textContent="";$("fcBar").style.width="0";return;
+  }
+  if(fcIdx>=L.length)fcIdx=L.length-1; if(fcIdx<0)fcIdx=0;
+  var i=L[fcIdx], c=CARDS[i], s=fcStatus[i];
+  var st=s==="know"?'<span class="st know">já sei</span>':s==="rev"?'<span class="st rev">rever</span>':"";
+  $("fcArea").innerHTML='<div class="flip" id="fcCard"><div class="in">'+
+    '<div class="face front"><span class="cat">'+CATN[c[0]]+'</span>'+st+'<div class="txt">'+c[1]+'</div><span class="hint">toque para virar</span></div>'+
+    '<div class="face back"><span class="cat">Resposta</span><div class="txt">'+c[2]+'</div><span class="hint">toque para voltar</span></div></div></div>';
+  $("fcPos").textContent="Cartão "+(fcIdx+1)+"/"+L.length;
+  $("fcStats").textContent="Já sei: "+known+"/"+L.length;
+  $("fcBar").style.width=(100*known/L.length)+"%";
+  $("fcCard").onclick=function(){this.classList.toggle("on");};
+  fitCard();
+}
+function fitCard(){
+  var c=$("fcCard"); if(!c)return; var inn=c.querySelector(".in"), h=230;
+  inn.style.minHeight="";
+  c.querySelectorAll(".face .txt").forEach(function(t){h=Math.max(h,t.offsetHeight+80);});
+  inn.style.minHeight=h+"px";
+}
+$("fcChips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+  if(b.dataset.rev){fcOnlyRev=!fcOnlyRev;}else{fcCat=b.dataset.cat;} fcIdx=0; renderFc();});
+$("fcPrev").onclick=function(){var n=fcList().length;if(!n)return;fcIdx=(fcIdx-1+n)%n;renderFc();};
+$("fcNext").onclick=function(){var n=fcList().length;if(!n)return;fcIdx=(fcIdx+1)%n;renderFc();};
+$("fcShuf").onclick=function(){for(var i=fcOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcOrder[i];fcOrder[i]=fcOrder[j];fcOrder[j]=t;}fcIdx=0;renderFc();};
+function mark(v){var L=fcList();if(!L.length)return;var i=L[fcIdx];fcStatus[i]=v;store("vantis_fc2",fcStatus);
+  var still=fcList(); if(still.indexOf(i)>-1){fcIdx=(fcIdx+1)%still.length;} renderFc();}
+$("fcKnow").onclick=function(){mark("know");};
+$("fcRev").onclick=function(){mark("rev");};
+$("fcReset").onclick=function(){if(confirm("Zerar todas as marcações dos flashcards?")){fcStatus={};store("vantis_fc2",fcStatus);fcIdx=0;renderFc();}};
+renderFc();
+window.addEventListener("resize",fitCard);
+
+/* ---------- BANCA ---------- */
+var BANCA=[
+["Escolha do problema","Por que não o lab-to-lab, que é o maior pedaço do B2B?","Tamanho não é problema: ele já cresce, já tem estratégia de marcas e recebeu R$ 41 milhões em dois anos. Os anos parados coincidem com saídas de hospitais. E a solução usa as centrais e as rotas dele."],
+["Escolha do problema","Por que não recuperar os hospitais grandes?","Eles saem por controle, não por preço nem qualidade: nem a automação de 2018 segurou o Sírio. É tendência em vários países. Para eles, seguimos como fornecedor de especializados e genômica."],
+["Escolha do problema","Por que não atacar o ticket médio, que caiu de R$ 11,6 para R$ 9,6?","Porque a queda é intencional, como Yuri Souto Maior nos explicou: marcas de acesso dão volume e diluem o custo fixo, e a premium dá a margem."],
+["Escolha do problema","Por que o hospital médio?","É onde a tendência joga a favor: está sem caixa (margem Anahp de 14% para 9,45%), a terceirização cresce e o Fleury tem capacidade ociosa. E já sabemos por que perdemos ali: Pernambuco."],
+["Escolha do problema","Por que não virar sócio do hospital grande?","Na matriz, a sociedade teve 33 pontos contra 37 da nossa solução. Esbarra na imunidade tributária dos filantrópicos e em pedir a quem quer ser dono que aceite 49%. Fica como próximo passo para os grandes."],
+["Escolha do problema","E os 14 mil laboratórios sem apoio?","Não existem: Diagnósticos do Brasil (mais de 10 mil parceiros) e Álvaro, da Dasa (cerca de 7 mil), já os atendem. Crescer ali é tirar cliente de concorrente, o que vira guerra de preço."],
+["Números","De onde saíram os números?","Volume da régua da São Camilo, preço da proposta do próprio Fleury e investimento a partir do laboratório da Hapvida. A margem é a premissa mais frágil; por isso o portão exige 15%, a margem que zera o VPL."],
+["Premissa frágil","A margem de 20% não é otimista?","Não há comparável público: fica entre a Quest (um dígito baixo) e o EBITDA do grupo (25,8%). A margem que zera o VPL é 14,7%; por isso o portão do mês 9 exige pelo menos 15%."],
+["Premissa frágil","De onde saem os R$ 13 por exame?","Da própria proposta do Fleury a Pernambuco: R$ 1.531.930 por 106.810 exames = R$ 14,34. Reduzimos cerca de 10% pela marca de acesso na rotina."],
+["Premissa frágil","Por que 40 mil exames por mês por hospital?","Pela régua da São Camilo, 351 exames por leito ao mês. 40 mil é um hospital de cerca de 115 leitos, o piso do nosso público. É uma estimativa conservadora."],
+["Premissa frágil","R$ 1 milhão por posto não é pouco?","A Hapvida montou um laboratório completo para 100 mil exames por mês com R$ 5 milhões. O posto só faz urgência, cerca de um quinto disso. A rotina vai para a central."],
+["Finanças","Isso é investimento ou despesa?","O posto é investimento: cerca de R$ 1 milhão cada, R$ 12 milhões em três anos. A equipe (R$ 2,4 a 3,6 mi por ano) é custo recorrente, já descontado do fluxo. Mesmo assim, o VPL é de R$ 7,3 milhões a 18%."],
+["Finanças","Por que uma TMA de 18%?","Selic de 13,75% mais cerca de 4 pontos de prêmio por ser negócio novo. Fica acima do ROIC do Fleury (16,6%): o projeto só passa se render mais do que o grupo já rende. Com 21%, a decisão não muda."],
+["Finanças","A TIR de 44% não é boa demais?","A TIR alta vem de um investimento pequeno e não mede o tamanho do ganho. Por isso decidimos pelo VPL: R$ 7,3 milhões no realista."],
+["Finanças","E o cenário pessimista?","Nele o programa não se paga em 5 anos: VPL de −R$ 3,7 milhões, pelo custo fixo da equipe. Cada posto, isolado, ainda se paga em 1,4 ano. É por isso que existe o portão do mês 9."],
+["Risco de marca","A marca de acesso dentro do hospital não estraga a marca Fleury?","É a lógica que o próprio Fleury usa no lab-to-lab, segundo Yuri, e que já usou com a a+ no Hospital Santa Virgínia. As marcas ficam separadas por andar."],
+["\"Vocês já fazem isso\"","Nós já oferecemos isso.","Oferecem, e perderam. Em Pernambuco, a proposta de 2024 tinha o modelo certo, mas preço de hospital premium, obra do hospital e 5 anos sem contrapartida. O local levou cobrando R$ 4,11 pelo hemograma."],
+["Pernambuco","Como sabem por que o Fleury perdeu Pernambuco?","Os preços e os termos estão nos processos públicos da gestora. O peso de cada causa na decisão é leitura nossa: o mapa de preços não está publicado."],
+["Resultado","O impacto não é pequeno?","No lucro do grupo, sim: cerca de 0,5% do EBITDA, e dizemos isso. No crescimento do B2B, são +3,5 pontos em regime, o tamanho de uma saída como a do Sírio, com VPL positivo acima de uma TMA de 18%."],
+["Resultado","+2,7 pontos resolvem o problema?","São +2,7 no ano 3 e +3,5 em regime: o tamanho de uma saída como a do Sírio (−2,8 a −4,6 pontos). E com 12 contratos de cerca de R$ 6 milhões, em vez de poucos de R$ 60 a 100 milhões."],
+["Contrato","Por que um hospital aceitaria 5 anos com multa, se em Pernambuco isso pesou contra?","Porque agora há troca justa: o Fleury paga o posto e a multa é proporcional ao investimento não amortizado. E o hospital sai sem multa se o Fleury falhar no SLA."],
+["Concorrência","E se o laboratório local baixar ainda mais o preço?","Não competimos só em preço. Competimos também em SLA, contingência pela central, cardápio de exames especializados e médicos consultores."],
+["Risco","E se o hospital for vendido para uma rede durante o contrato?","A multa proporcional ao investimento não amortizado protege o capital do Fleury."],
+["Risco","Hospital médio tem pouco caixa. E se atrasar pagamento?","Análise de crédito antes do investimento e foco em hospitais de convênio (mais de 60% da receita)."],
+["Execução","E se não funcionar?","O portão do mês 9 exige margem de pelo menos 15%, prazo de urgência cumprido em 95% e rotina até 10% acima do local. Abaixo de 15% de margem, o projeto destrói valor e deve parar."],
+["Timing","Por que agora?","Hospital médio sem caixa, terceirização de 25% para 30%, capacidade ociosa no Brooklin, centrais de Porto Alegre (2025) e Recife (2026), e a saída do Sírio ainda recente."],
+["Parceiros","Os parceiros temem que o Fleury vire concorrente. Isso não piora?","Yuri diz que o medo existe; Alessandro, que não faz o laboratório sair. Tratamos como agravante: o Laboratório Conectado entra como parceiro do hospital, não como concorrente."]
+];
+$("bancaList").innerHTML=BANCA.map(function(b,i){
+  return '<div class="bq"><div class="q"><small>'+(i+1)+' · '+b[0]+'</small>'+b[1]+'</div><button class="btn sm" data-toggle data-label="ver resposta modelo">ver resposta modelo</button><div class="ans">'+b[2]+'</div></div>';
+}).join("");
+
+/* ---------- PROVA ---------- */
+var QUIZ=[
+{d:"Fácil",q:"Quanto cresceu a receita B2B do Fleury em 2025?",o:["−0,6%","+0,2%","+10,2%","+11,1%"],c:1,e:"+0,2% em 2025, ano da saída do Sírio-Libanês.",t:"sintoma",m:1},
+{d:"Fácil",q:"Qual hospital saiu em novembro de 2024 e montou laboratório próprio?",o:["Rede D'Or","Santa Virgínia","Sírio-Libanês","Oncomed"],c:2,e:"O Sírio-Libanês saiu em nov/2024 e investiu R$ 20 milhões em laboratório próprio.",t:"sintoma",m:1},
+{d:"Fácil",q:"Quanto o laboratório local cobrava pelo hemograma em Pernambuco?",o:["R$ 4,11","R$ 9,60","R$ 11,51","R$ 13,00"],c:0,e:"Consult Lab: R$ 4,11, contra R$ 11,51 do Fleury.",t:"benchmarks",m:4},
+{d:"Fácil",q:"Qual o porte de hospital do público do Laboratório Conectado?",o:["Até 100 leitos","100 a 300 leitos","250 a 330 leitos","Mais de 300 leitos"],c:1,e:"Hospitais privados de 100 a 300 leitos que vivem de convênio.",t:"solução",m:5},
+{d:"Fácil",q:"Quanto o Fleury investe em cada posto?",o:["R$ 1 milhão","R$ 5 milhões","R$ 12 milhões","R$ 20 milhões"],c:0,e:"Cerca de R$ 1 milhão em equipamentos e montagem; o hospital cede o espaço.",t:"solução",m:5},
+{d:"Fácil",q:"Quantos hospitais no ano 3 no cenário realista?",o:["7","9","12","18"],c:2,e:"9 no pessimista, 12 no realista, 18 no otimista.",t:"cenários",m:6},
+{d:"Médio",q:"Quanto cresce o mercado de lab-to-lab por ano?",o:["2,7%","10,2%","11,1%","18,4%"],c:2,e:"11,1% ao ano. 10,2% e 18,4% são o crescimento da receita e do volume do B2B em 2026.",t:"sintoma",m:1},
+{d:"Médio",q:"Qual hipótese foi descartada pelo volume de exames do B2B +18,4%?",o:["Os grandes saem e não voltam","Os clientes mandam menos exames","Nada segura o cliente","O Fleury não repõe com hospitais médios"],c:1,e:"Se o volume subiu 18,4%, os clientes não estão mandando menos exames.",t:"árvore de problemas",m:2},
+{d:"Médio",q:"Qual é a causa raiz?",o:["A queda do preço por exame","O lab-to-lab perdendo laboratórios","Uma oferta hospitalar única, feita para o hospital de referência","Falta de capacidade nas centrais"],c:2,e:"Oferta única: sem defesa contra quem tem caixa e sem preço para quem não tem.",t:"causa raiz",m:2},
+{d:"Médio",q:"Por que NÃO escolhemos o lab-to-lab como problema?",o:["Porque é pequeno","Porque cresce com o mercado e já tem estratégia própria","Porque tem margem negativa","Porque o Fleury vai vendê-lo"],c:1,e:"Mudar o lab-to-lab seria recomendar o que o Fleury já faz.",t:"escolha do problema",m:3},
+{d:"Médio",q:"Por que os hospitais grandes saem?",o:["Por preço","Por qualidade","Por controle (prazo, dados e ensino)","Por falta de tecnologia"],c:2,e:"Nem a plataforma automatizada de 2018 segurou o Sírio: ele queria controle.",t:"escolha do problema",m:3},
+{d:"Médio",q:"No preço em dois andares, o que vai com a marca premium?",o:["Rotina","Urgência","Rotina e urgência","Especializado, genômica e anatomia patológica"],c:3,e:"Rotina e urgência vão com a marca de acesso; o especializado com a premium.",t:"solução",m:5},
+{d:"Médio",q:"Qual é a premissa mais frágil?",o:["Ritmo de contratos","Margem de contribuição do posto","Custo da equipe","Base de R$ 2,17 bi"],c:1,e:"Margem de 20%, sem comparável público, confiança baixa: o piloto mede.",t:"premissas",m:6},
+{d:"Médio",q:"Em que mês é o portão de decisão?",o:["Mês 3","Mês 6","Mês 9","Mês 12"],c:2,e:"Mês 9, decidido pela diretoria executiva.",t:"plano e portão",m:7},
+{d:"Difícil",q:"Qual NÃO é critério do portão do mês 9?",o:["Margem de pelo menos 15%","Prazo de urgência cumprido em 95%","Preço da rotina até 10% acima do local","12 hospitais assinados"],c:3,e:"Os três critérios são margem, prazo de urgência e preço da rotina.",t:"plano e portão",m:7},
+{d:"Difícil",q:"Cálculo: R$ 11,51 ÷ R$ 4,11 dá aproximadamente:",o:["1,5 vez","2,0 vezes","2,8 vezes","4,1 vezes"],c:2,e:"11,51 ÷ 4,11 ≈ 2,8. O relatório chama isso de preço \"2,8 vezes acima do concorrente\".",t:"benchmarks",m:4},
+{d:"Difícil",q:"Cálculo: R$ 1.531.930 ÷ 106.810 exames ≈ R$ 14,34. Por que a premissa usa R$ 13?",o:["Inflação","Redução de cerca de 10% pela marca de acesso na rotina","Desconto exigido pelo hospital","Preço da Consult Lab"],c:1,e:"R$ 14,34 menos cerca de 10% pela marca de acesso ≈ R$ 13.",t:"premissas",m:6},
+{d:"Difícil",q:"Cálculo: com 351 exames por leito/mês, 40 mil exames/mês equivalem a um hospital de cerca de:",o:["60 leitos","115 leitos","250 leitos","736 leitos"],c:1,e:"40.000 ÷ 351 ≈ 114, ou seja, cerca de 115 leitos (o relatório arredonda assim): o piso do público.",t:"premissas",m:6},
+{d:"Difícil",q:"Cálculo: no ano 3 (realista), a margem de contribuição é R$ 11,9 mi e a equipe custa R$ 3,6 mi, sem novos postos. Qual o fluxo do ano?",o:["+R$ 8,3 mi","+R$ 11,9 mi","+R$ 15,5 mi","+R$ 3,3 mi"],c:0,e:"Fluxo = margem − equipe − investimento: 11,9 − 3,6 − 0 = +8,3, como na tabela do relatório.",t:"análise de investimento",m:6},
+{d:"Difícil",q:"Por que a receita do grupo é a régua errada para medir a saída do Sírio?",o:["Porque inclui o lab-to-lab","Porque a perda parece só 0,7% a 1,1%, mas tira 2,8 a 4,6 pontos do crescimento do B2B","Porque o Fleury não publica receita","Porque o EBITDA é maior"],c:1,e:"Na régua do grupo parece irrelevante; no B2B, apaga um ano de crescimento.",t:"indicador certo",m:1}
+];
+var P={name:"",i:0,score:0,wrong:[],answered:false};
+function provaStart(){
+  $("provaArea").innerHTML='<div class="card"><p>20 questões, do fácil ao difícil: números, lógica e cálculos. Uma por vez. Ao responder, você vê se acertou e uma explicação.</p>'+
+   '<label for="pname"><b>Seu nome</b></label><input type="text" id="pname" placeholder="Ex.: Lívia" maxlength="40" value="'+esc(P.name)+'">'+
+   '<div class="err" id="perr"></div><button class="btn pri" id="pgo">Começar a prova</button></div>';
+  $("pgo").onclick=function(){var n=$("pname").value.trim(); if(!n){$("perr").textContent="Digite seu nome para começar.";$("pname").focus();return;}
+    P={name:n,i:0,score:0,wrong:[],answered:false}; provaQ();window.scrollTo(0,0);};
+  $("pname").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("pgo").click();}};
+  $("pname").oninput=function(){$("perr").textContent="";};
+}
+function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function provaQ(){
+  var q=QUIZ[P.i];
+  $("provaArea").innerHTML='<div class="fc-top"><span>Questão '+(P.i+1)+'/'+QUIZ.length+'</span><span>Acertos: '+P.score+'</span></div>'+
+   '<div class="bar"><i style="width:'+(100*P.i/QUIZ.length)+'%"></i></div>'+
+   '<div class="card"><div class="diff">'+q.d+' · Módulo '+q.m+'</div><h3 style="margin-top:4px">'+q.q+'</h3>'+
+   shuffled([0,1,2,3]).map(function(k,pos){return '<button class="opt" data-k="'+k+'">'+String.fromCharCode(65+pos)+') '+q.o[k]+'</button>';}).join("")+
+   '<div id="pfb"></div></div>';
+  P.answered=false;
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){provaAns(+b.dataset.k);};});
+}
+function provaAns(k){
+  if(P.answered)return; P.answered=true;
+  var q=QUIZ[P.i], ok=k===q.c;
+  if(ok)P.score++; else P.wrong.push(P.i);
+  document.querySelectorAll(".opt").forEach(function(b){var j=+b.dataset.k;b.disabled=true;if(j===q.c)b.classList.add("right");else if(j===k)b.classList.add("wrong");});
+  var last=P.i===QUIZ.length-1;
+  $("pfb").innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"Acertou!":"Errou.")+'</b> '+q.e+'</div>'+
+    '<button class="btn pri" id="pnext">'+(last?"Ver resultado":"Próxima →")+'</button>';
+  $("pnext").onclick=function(){if(last)provaEnd();else{P.i++;provaQ();window.scrollTo(0,0);}};
+  var r=$("pfb").getBoundingClientRect(); if(r.bottom>window.innerHeight){$("pfb").scrollIntoView({behavior:"smooth",block:"end"});}
+}
+function provaEnd(){
+  var temas=[], mods={};
+  P.wrong.forEach(function(i){var q=QUIZ[i]; if(temas.indexOf(q.t)<0)temas.push(q.t); (mods[q.t]=mods[q.t]||[]); if(mods[q.t].indexOf(q.m)<0)mods[q.t].push(q.m);});
+  var msg=P.name+" fez "+P.score+"/"+QUIZ.length+" na prova VANTIS."+(temas.length?" Revisar: "+temas.join(", "):" Gabaritou!");
+  var list=P.wrong.length?'<div class="label">Temas para revisar</div><ul>'+temas.map(function(t){
+      return '<li><b>'+t+'</b>: Módulo '+mods[t].map(function(m){return m+' ('+MODS[m-1].t+')';}).join(", ")+'</li>';}).join("")+'</ul>'+
+      '<div class="label">Questões erradas</div><ul class="muted">'+P.wrong.map(function(i){return '<li>'+QUIZ[i].q+'<br><span style="color:var(--ok)">Certa: '+QUIZ[i].o[QUIZ[i].c]+'</span></li>';}).join("")+'</ul>'
+    :'<p>Nenhum erro. Pronto para a banca!</p>';
+  $("provaArea").innerHTML='<div class="card"><div class="muted" style="text-align:center">'+esc(P.name)+', sua nota</div><div class="score">'+P.score+'/'+QUIZ.length+'</div>'+list+
+    '<div class="label">Mensagem para o WhatsApp</div><div class="one" id="pmsg">'+esc(msg)+'</div>'+
+    '<div class="row"><button class="btn pri" id="pcopy">Copiar resultado</button><button class="btn" id="pagain">Refazer a prova</button></div><div id="pcopied" class="muted" style="margin-top:8px"></div></div>';
+  $("pcopy").onclick=function(){copyText(msg);};
+  $("pagain").onclick=function(){P.i=0;provaStart();};
+  window.scrollTo(0,0);
+}
+function copyText(t,out){out=out||"pcopied";
+  function done(){$(out).textContent="Copiado! Agora é só colar no grupo.";}
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+    try{document.execCommand("copy");done();}catch(e){$(out).textContent="Não deu para copiar automaticamente. Selecione o texto acima e copie.";}document.body.removeChild(ta);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}
+}
+/* ---------- APRENDA ANTES (stories) ---------- */
+var STORIES=[
+{e:"🏥",t:"O que é o B2B do Fleury",n:"55,5%",nl:"dos exames do grupo vêm do B2B",x:"B2B é o Fleury atendendo outras empresas: laboratórios que mandam amostras (lab-to-lab) e hospitais onde ele opera o laboratório. Juntos, são 22% da receita bruta.",bg:"linear-gradient(160deg,#14284b,#2f5fc0)"},
+{e:"📉",t:"O sintoma",n:"+0,2%",nl:"crescimento do B2B em 2025",x:"Em 2025 o B2B quase não cresceu, e em 2023 caiu 0,6%. Enquanto isso, o mercado de lab-to-lab cresce 11,1% ao ano.",bg:"linear-gradient(160deg,#a32a30,#d0484d)"},
+{e:"🚪",t:"O padrão",n:"+10,2%",nl:"até set/2026, sem saída de hospital grande",x:"O B2B para quando um hospital grande sai: Rede D'Or (2023) e Sírio-Libanês (2025). Quando ninguém sai, ele cresce.",bg:"linear-gradient(160deg,#5a2ca0,#8a4fd8)"},
+{e:"📏",t:"A régua certa",n:"−2,8 a −4,6",nl:"pontos de crescimento do B2B perdidos com o Sírio",x:"Na receita do grupo, a saída do Sírio parece pouco: 0,7% a 1,1%. No crescimento do B2B, ela apaga um ano inteiro.",bg:"linear-gradient(160deg,#0f6b6b,#1f9a8f)"},
+{e:"🔍",t:"A causa raiz",x:"O Fleury tem uma oferta única para hospitais, feita para o hospital grande. O grande tem caixa e monta laboratório próprio; o médio não tem e compra do laboratório local mais barato.",bg:"linear-gradient(160deg,#8a5a00,#c98a12)"},
+{e:"🧪",t:"A prova: Pernambuco",n:"R$ 4,11 x R$ 11,51",nl:"hemograma: laboratório local x Fleury",x:"Em 2024 o Fleury ofereceu seu modelo ao Hospital de Câncer de Pernambuco e perdeu. O local era mais barato e não pedia obra nem 5 anos de contrato.",bg:"linear-gradient(160deg,#9b2c4a,#d0486e)"},
+{e:"🎯",t:"O alvo: o hospital médio",n:"100 a 300 leitos",nl:"hospitais privados que vivem de convênio",x:"Grande demais para o laboratório da esquina, pequeno demais para montar o próprio. E está sem caixa: a margem EBITDA dos hospitais Anahp caiu de 14% para 9,45%.",bg:"linear-gradient(160deg,#14284b,#3b5ba5)"},
+{e:"💡",t:"A solução: Laboratório Conectado",n:"R$ 1 milhão",nl:"por posto, pago pelo Fleury",x:"Um posto de urgência dentro do hospital, só para pronto-socorro, UTI e centro cirúrgico. A rotina viaja pelas rotas do lab-to-lab até a central mais próxima.",bg:"linear-gradient(160deg,#5a2ca0,#2f6fe0)"},
+{e:"🏷️",t:"Preço em dois andares",x:"Exames de rotina e urgência com a marca de acesso, perto do preço do laboratório local. Exames especializados, como genômica, com a marca premium.",bg:"linear-gradient(160deg,#23824a,#3aa86a)"},
+{e:"🤝",t:"Um contrato justo",n:"5 anos",nl:"com multa, porque o Fleury investiu",x:"A multa é proporcional ao investimento ainda não pago. E, se o Fleury falhar no SLA (prazo da urgência, perda de amostras), o hospital sai sem multa.",bg:"linear-gradient(160deg,#0f6b6b,#2f6fe0)"},
+{e:"📈",t:"O resultado",n:"R$ 7,3 milhões",nl:"de valor criado (VPL a 18%, cenário realista)",x:"São 12 hospitais em 3 anos e +2,7 pontos de crescimento do B2B no ano 3 (+3,5 em regime). Cada posto se paga em menos de 1 ano, e a TIR do projeto é de 44%.",bg:"linear-gradient(160deg,#a86b00,#e0a812)"},
+{e:"🚀",t:"O primeiro passo",n:"Mês 9",nl:"portão de decisão",x:"Começa pela onda 1, no interior de SP e em MG, com 3 contratos nos meses 3 a 5. No mês 9, só segue se a margem for de pelo menos 15%, a que zera o VPL.",bg:"linear-gradient(160deg,#3d1a78,#6a2fb8)"}
+];
+var stI=0, stT=null, stSwipe=0;
+function renderStory(){
+  var s=STORIES[stI], last=stI===STORIES.length-1;
+  $("story").style.background=s.bg;
+  $("segs").innerHTML=STORIES.map(function(_,i){return '<i class="'+(i<=stI?'done':'')+'"></i>';}).join("");
+  var b=$("stBody");
+  b.innerHTML='<div class="st-emoji">'+s.e+'</div><div class="st-title">'+s.t+'</div>'+
+    (s.n?'<div class="st-num">'+s.n+'</div>'+(s.nl?'<div class="st-numl">'+s.nl+'</div>':''):'')+
+    '<div class="st-text">'+s.x+'</div>'+
+    (last?'<button class="gbtn y" data-s="jogo">🎮 Agora, jogue!</button>':'');
+  b.style.animation="none"; void b.offsetHeight; b.style.animation="";
+  $("stCount").textContent=(stI+1)+"/"+STORIES.length;
+  $("stHint").textContent=stI===0?"toque para avançar ›":"";
+  $("stPrev").disabled=stI===0;
+  $("stNext").textContent=last?"↺ Recomeçar":"Avançar ›";
+}
+function stGo(d){var n=stI+d; if(n<0||n>=STORIES.length)return; stI=n; renderStory();}
+$("story").addEventListener("click",function(e){
+  if(e.target.closest("button"))return;
+  if(Date.now()-stSwipe<400)return;
+  var r=this.getBoundingClientRect(); stGo((e.clientX-r.left)<r.width*0.35?-1:1);
+});
+$("story").addEventListener("touchstart",function(e){var t=e.changedTouches[0];stT={x:t.clientX,y:t.clientY};},{passive:true});
+$("story").addEventListener("touchend",function(e){
+  if(!stT)return; var t=e.changedTouches[0], dx=t.clientX-stT.x, dy=t.clientY-stT.y; stT=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){stSwipe=Date.now(); stGo(dx<0?1:-1);}
+});
+$("story").addEventListener("keydown",function(e){if(e.key==="ArrowRight")stGo(1);if(e.key==="ArrowLeft")stGo(-1);});
+$("stPrev").onclick=function(){stGo(-1);};
+$("stNext").onclick=function(){if(stI===STORIES.length-1){stI=0;renderStory();}else stGo(1);};
+renderStory();
+
+/* ---------- GLOSSÁRIO ---------- */
+var GLOSS=[
+["B2B","É quando uma empresa vende para outras empresas; no Fleury, são os laboratórios e hospitais que compram exames dele."],
+["Lab-to-lab","Laboratórios menores mandam amostras para as centrais do Fleury fazerem os exames, como uma lanchonete que compra o pão pronto de uma padaria grande."],
+["EBITDA","É o lucro que a operação gera antes de juros, impostos e depreciação; no Fleury, R$ 2,1 bilhões, uma margem de 25,8%."],
+["Margem de contribuição","É quanto sobra de cada R$ 100 vendidos depois de pagar os custos daquela venda; no posto, a premissa é 20% (R$ 20 a cada R$ 100)."],
+["Retorno sobre capital (ROIC)","É quanto lucro a empresa gera para cada real investido; o do Fleury foi 16,6% em 2025, e o projeto precisa render mais que isso."],
+["TMA","Taxa mínima de atratividade: o retorno mínimo que um projeto precisa dar para valer a pena; aqui, 18% ao ano."],
+["VPL","Valor presente líquido: quanto dinheiro o projeto cria, em reais de hoje, além da TMA; no realista, R$ 7,3 milhões."],
+["TIR","Taxa interna de retorno: o retorno do projeto em % ao ano (44% no realista); como o investimento é pequeno, ela não mostra o tamanho do ganho."],
+["Payback","É o tempo para o dinheiro investido voltar; o descontado considera o custo do dinheiro (3,6 anos no programa, 0,9 ano em cada posto)."],
+["SLA","É uma promessa de serviço com metas medidas, como o prazo de entrega de uma pizza; aqui, o prazo da urgência e a perda de amostras."],
+["MECE","É dividir um problema em partes que não se repetem e que, juntas, cobrem tudo, como separar a roupa por cor sem sobrar nenhuma peça."],
+["Marca de acesso","É a marca mais barata do grupo, feita para muito volume; ela ajuda a pagar o custo fixo das centrais."],
+["Marca premium","É a marca de alta complexidade e mais margem; no Laboratório Conectado, fica com os exames especializados, como genômica."],
+["Portão de decisão","É um ponto marcado no calendário para olhar os resultados e decidir se continua; aqui é o mês 9, e a margem mínima de 15% é a que zera o VPL."],
+["Premissa","É uma suposição usada na conta que ainda precisa ser confirmada, como \"R$ 13 por exame\"."],
+["Hipótese (rótulo)","É uma leitura nossa, ainda não provada por dado, como o peso de cada causa na derrota em Pernambuco."],
+["Cenário","É a mesma conta feita com premissas diferentes; o trabalho tem três: pessimista, realista e otimista."],
+["Pontos de crescimento","É quanto a taxa de crescimento do B2B sobe ou desce, em pontos percentuais; a saída do Sírio tirou de 2,8 a 4,6 pontos, e a solução soma +2,7 no ano 3."]
+];
+$("glossList").innerHTML=GLOSS.map(function(g){return '<div class="gl"><b>'+g[0]+'</b><p>'+g[1]+'</p></div>';}).join("");
+
+/* ---------- JOGO ---------- */
+// c = índice da alternativa certa (as alternativas são embaralhadas na tela)
+var PHASES=[
+{t:"Entendendo o problema",e:"🔎",d:"20 segundos cada",qs:[
+ {q:"O que é o B2B do Fleury?",o:["Exames vendidos a laboratórios e hospitais","Exames feitos direto para pacientes","Venda de equipamentos médicos","Planos de saúde"],c:0,e:"B2B é empresa vendendo para empresa: aqui, laboratórios e hospitais que usam os exames do Fleury.",t:"o que é o B2B",r:"Aprenda: cartão 1 · Guia: módulo 1"},
+ {q:"Quanto o B2B cresceu em 2025?",o:["+0,2%","+10,2%","+11,1%","−0,6%"],c:0,e:"Quase nada: +0,2%, no ano em que o Fleury sentiu a saída do Sírio-Libanês.",t:"o sintoma",r:"Aprenda: cartão 2 · Guia: módulo 1"},
+ {q:"O que acontece com o B2B quando um hospital grande sai?",o:["Para de crescer","Cresce mais rápido","Nada muda","O preço do exame sobe"],c:0,e:"Como um time que perde o artilheiro: foi assim em 2023 (Rede D'Or) e em 2025 (Sírio).",t:"o padrão das saídas",r:"Aprenda: cartão 3 · Guia: módulo 1"},
+ {q:"Qual é a régua certa para medir a saída do Sírio?",o:["Pontos de crescimento do B2B","Receita do grupo inteiro","Número de funcionários","Preço do hemograma"],c:0,e:"Na receita do grupo parece pouco (0,7% a 1,1%), mas no B2B some de 2,8 a 4,6 pontos: é como medir uma formiga em quilômetros.",t:"a régua certa",r:"Aprenda: cartão 4 · Guia: módulo 1"},
+ {q:"Por que o hospital grande sai?",o:["Quer controlar o próprio laboratório","Por causa do preço","Por causa da qualidade","Por falta de tecnologia"],c:0,e:"Quem tem dinheiro prefere ter o próprio carro a pegar táxi: o grande quer controlar prazo, dados e ensino.",t:"por que o grande sai",r:"Aprenda: cartão 5 · Guia: módulo 3"},
+ {q:"Qual é a causa raiz?",o:["Uma oferta única, feita para hospital grande","Os clientes mandam menos exames","O lab-to-lab está encolhendo","O Fleury não tem centrais"],c:0,e:"É roupa de tamanho único: serve no hospital grande, mas não no médio.",t:"a causa raiz",r:"Aprenda: cartão 5 · Guia: módulo 2"}
+]},
+{t:"A solução",e:"💡",d:"um pouco mais difícil",qs:[
+ {q:"Em Pernambuco, quanto o laboratório local cobrava pelo hemograma?",o:["R$ 4,11","R$ 11,51","R$ 13,00","R$ 9,60"],c:0,e:"O local cobrava R$ 4,11; o Fleury, R$ 11,51, e ainda pedia obra e 5 anos de contrato.",t:"Pernambuco",r:"Aprenda: cartão 6 · Guia: módulo 4"},
+ {q:"Qual hospital é o público do Laboratório Conectado?",o:["Privado, de 100 a 300 leitos","Grande, acima de 330 leitos","Gestora de unidades do SUS","Qualquer hospital do Brasil"],c:0,e:"Grande demais para o laboratório da esquina e pequeno demais para montar o próprio laboratório.",t:"o público-alvo",r:"Aprenda: cartão 7 · Guia: módulo 5"},
+ {q:"O que o Fleury coloca dentro do hospital?",o:["Um posto só de urgência","Um laboratório completo","Uma central regional","Só a recepção"],c:0,e:"No hospital fica só o urgente (pronto-socorro, UTI e centro cirúrgico); a rotina viaja até a central.",t:"as peças da solução",r:"Aprenda: cartão 8 · Guia: módulo 5"},
+ {q:"Quem paga o posto de cerca de R$ 1 milhão?",o:["O Fleury","O hospital","O convênio","Metade cada um"],c:0,e:"O Fleury paga equipamentos e montagem; o hospital só cede o espaço.",t:"as peças da solução",r:"Aprenda: cartão 8 · Guia: módulo 5"},
+ {q:"O que é o preço em dois andares?",o:["Rotina com marca de acesso e especializado com marca premium","Preço mais alto à noite","Dois preços para o mesmo exame","Desconto para contratos longos"],c:0,e:"Como no mercado: a marca barata para o dia a dia e a marca famosa para o especial.",t:"o preço em dois andares",r:"Aprenda: cartão 9 · Guia: módulo 5"},
+ {q:"O que o contrato garante ao hospital?",o:["Sair sem multa se o Fleury falhar no SLA","Sair a qualquer momento, sem multa","Preço igual ao do laboratório local","Contrato de só 12 meses"],c:0,e:"São 5 anos com multa, mas, se o Fleury não cumprir o prazo prometido, o hospital sai sem multa.",t:"o contrato",r:"Aprenda: cartão 10 · Guia: módulo 5"}
+]},
+{t:"Os números e a banca",e:"🎤",d:"a mais difícil",qs:[
+ {q:"Quanto valor o projeto cria no cenário realista (VPL a 18%)?",o:["R$ 7,3 milhões","R$ 29,4 milhões","−R$ 3,7 milhões","R$ 59 milhões"],c:0,e:"VPL é quanto o projeto vale hoje acima da taxa mínima de 18%: R$ 7,3 mi no realista (29,4 é o otimista e −3,7 o pessimista).",t:"a análise de investimento",r:"Guia: módulo 6 · Glossário: VPL"},
+ {q:"Quanto o B2B ganha de crescimento no ano 3 (realista)?",o:["+2,7 pontos","+0,2 ponto","+4,6 pontos","+11,1 pontos"],c:0,e:"+2,7 pontos no ano 3 e +3,5 em regime: equivale a absorver a saída de um hospital do porte do Sírio.",t:"os cenários",r:"Aprenda: cartão 11 · Guia: módulo 6"},
+ {q:"Em quanto tempo cada posto se paga (payback descontado, realista)?",o:["Menos de 1 ano (0,9 ano)","3,6 anos","5 anos","1,4 ano"],c:0,e:"Um posto sozinho volta em 0,9 ano; 3,6 anos é o programa inteiro, que também paga a equipe.",t:"o retorno do posto",r:"Aprenda: cartão 11 · Guia: módulo 6"},
+ {q:"Qual é a premissa mais frágil?",o:["A margem de 20% do posto","A base de R$ 2,17 bi","O ritmo de contratos","O custo da equipe"],c:0,e:"Não há número público para comparar; por isso o piloto mede a margem e o mês 9 exige pelo menos 15%.",t:"as premissas",r:"Guia: módulo 6 · Glossário: premissa"},
+ {q:"A banca diz: \"vocês já fazem isso\". O que responder?",o:["O modelo existe e perdeu em Pernambuco; corrigimos por quê","É uma ideia inédita no Brasil","Vamos copiar o laboratório local","Não é um problema importante"],c:0,e:"Pernambuco mostra que o modelo antigo perdeu; nós corrigimos as seis causas da derrota.",t:"as respostas da banca",r:"Banca: pergunta 11"},
+ {q:"Qual margem o portão do mês 9 exige, e por quê?",o:["Pelo menos 15%: abaixo disso o VPL fica negativo","Pelo menos 25%, a margem do grupo","Qualquer margem positiva","Um dígito baixo, como a Quest"],c:0,e:"A margem que zera o VPL é 14,7%; abaixo de 15%, o projeto destrói valor e deve parar.",t:"o portão do mês 9",r:"Aprenda: cartão 12 · Guia: módulo 7"}
+]}
+];
+var TOTALQ=PHASES.reduce(function(a,p){return a+p.qs.length;},0);
+var TLIM=20, G=null, gRaf=0, gT0=0, gNext=null;
+var LET=["A","B","C","D"];
+function fmtN(n){return n.toLocaleString("pt-BR");}
+function gameHome(){
+  var last=store("vantis_name")||"";
+  $("jogoArea").innerHTML='<div class="g-start"><div class="g-logo">🎮</div><div class="g-name">Jogo VANTIS</div>'+
+    '<p>3 fases · '+TOTALQ+' perguntas · '+TLIM+' segundos cada</p>'+
+    '<div class="g-dots" aria-hidden="true"><span class="a0">A</span><span class="a1">B</span><span class="a2">C</span><span class="a3">D</span></div>'+
+    '<label for="gname" class="g-lbl">Seu nome</label><input type="text" id="gname" maxlength="30" placeholder="Ex.: Lívia" autocomplete="off" value="'+esc(last)+'">'+
+    '<div class="g-err" id="gerr"></div><button class="gbtn y big" id="gplay">JOGAR</button>'+
+    '<p class="g-tip">Quanto mais rápido você acerta, mais pontos ganha (até 1000 por pergunta).</p></div>';
+  function go(){var n=$("gname").value.trim(); if(!n){$("gerr").textContent="Digite seu nome para jogar.";$("gname").focus();return;} store("vantis_name",n); gameStart(n);}
+  $("gplay").onclick=go;
+  $("gname").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go();}};
+  $("gname").oninput=function(){$("gerr").textContent="";};
+}
+function stage(html,cls){var s=$("stage");s.className="stage"+(cls?" "+cls:"");s.innerHTML='<div class="stage-in">'+html+'</div>';s.scrollTop=0;bindExit();}
+function topbar(){return '<div class="g-top"><span class="g-ph">Fase '+(G.ph+1)+'/3</span><span class="g-sc">⭐ '+fmtN(G.score)+'</span><button class="g-x" id="gx" aria-label="Sair do jogo">✕</button></div>';}
+function bindExit(){var x=$("gx"); if(!x)return; x.onclick=function(){
+  if(x.dataset.arm){gameExit();return;}
+  x.dataset.arm="1"; x.textContent="Sair?";
+  setTimeout(function(){if(x.isConnected){delete x.dataset.arm;x.textContent="✕";}},3000);};}
+function gameStart(name){
+  G={name:name,ph:0,qi:0,score:0,streak:0,best:0,lost:0,hits:0,done:0,phHits:[0,0,0],wrong:[],ans:false};
+  document.body.classList.add("playing"); $("stage").hidden=false; phaseIntro();
+}
+function gameExit(){
+  cancelAnimationFrame(gRaf); G=null;
+  var s=$("stage"); s.hidden=true; s.innerHTML="";
+  document.body.classList.remove("playing"); gameHome();
+}
+function phaseIntro(){
+  var p=PHASES[G.ph], h=topbar()+'<div class="g-center">';
+  if(G.ph>0){
+    h+='<div class="g-board"><div class="g-bt">PLACAR</div><div class="g-big">⭐ '+fmtN(G.score)+'</div>'+
+      '<div>'+G.hits+' de '+G.done+' acertos'+(G.best>1?' · melhor sequência 🔥 '+G.best:'')+'</div>'+
+      '<div class="g-phs">'+PHASES.slice(0,G.ph).map(function(pp,i){return '<span>Fase '+(i+1)+': '+G.phHits[i]+'/'+pp.qs.length+'</span>';}).join("")+'</div></div>';
+  }
+  h+='<div class="g-phase"><div class="g-pn">FASE '+(G.ph+1)+' DE 3</div><div class="g-pe">'+p.e+'</div><div class="g-pt">'+p.t+'</div>'+
+    '<div class="g-pd">'+p.qs.length+' perguntas · '+p.d+'</div></div>'+
+    '<button class="gbtn y" id="ggo">'+(G.ph===0?'Começar':'Começar a fase '+(G.ph+1))+' ➜</button></div>';
+  stage(h,""); $("ggo").onclick=askQ;
+}
+function askQ(){
+  var q=PHASES[G.ph].qs[G.qi], ord=shuffled([0,1,2,3]); G.ans=false;
+  var h=topbar()+'<div class="g-prog">Pergunta '+(G.qi+1)+' de '+PHASES[G.ph].qs.length+'</div>'+
+    '<div class="g-timer"><div class="tnum" id="tnum">'+TLIM+'</div><div class="tbar"><i id="tbar"></i></div></div>'+
+    '<div class="g-q">'+q.q+'</div><div class="ans-grid">'+
+    ord.map(function(k,pos){return '<button class="ab a'+pos+'" data-k="'+k+'" style="animation-delay:'+(120+pos*70)+'ms"><span class="lt">'+LET[pos]+'</span><span>'+q.o[k]+'</span></button>';}).join("")+'</div>';
+  stage(h,"");
+  document.querySelectorAll("#stage .ab").forEach(function(b){b.onclick=function(){gAnswer(+b.dataset.k);};});
+  cancelAnimationFrame(gRaf); gT0=performance.now();
+  (function tick(){
+    var n=$("tnum"), bar=$("tbar"); if(!n||!G||G.ans)return;
+    var left=Math.max(0,TLIM-(performance.now()-gT0)/1000);
+    n.textContent=Math.ceil(left); bar.style.width=(left/TLIM*100)+"%";
+    var low=left<=5; n.classList.toggle("low",low); bar.classList.toggle("low",low);
+    if(left<=0){gAnswer(-1);return;}
+    gRaf=requestAnimationFrame(tick);
+  })();
+}
+function gAnswer(k){
+  if(!G||G.ans)return; G.ans=true; cancelAnimationFrame(gRaf);
+  var q=PHASES[G.ph].qs[G.qi], el=Math.min(TLIM,(performance.now()-gT0)/1000), ok=k===q.c;
+  var pts=ok?Math.round(1000*(1-el/(TLIM*2))):0;
+  G.done++;
+  if(ok){G.score+=pts;G.hits++;G.phHits[G.ph]++;G.streak++;G.best=Math.max(G.best,G.streak);G.lost=0;}
+  else{G.lost=G.streak;G.streak=0;G.wrong.push(q);}
+  document.querySelectorAll("#stage .ab").forEach(function(b){var j=+b.dataset.k;b.disabled=true;b.classList.add(j===q.c?"right":"dim");});
+  setTimeout(function(){if(G)gFeedback(ok,k,pts);},650);
+}
+function gFeedback(ok,k,pts){
+  var q=PHASES[G.ph].qs[G.qi], last=G.qi===PHASES[G.ph].qs.length-1, end=last&&G.ph===PHASES.length-1;
+  var title=ok?"Acertou!":(k===-1?"Tempo esgotado!":"Errou!");
+  var h=topbar()+'<div class="g-center"><div class="fb-big">'+(ok?"✅":(k===-1?"⏰":"❌"))+'</div>'+
+    '<div class="fb-title">'+title+'</div><div class="fb-pts">'+(ok?'+'+fmtN(pts)+' pontos':'0 pontos')+'</div>'+
+    (ok&&G.streak>=2?'<div class="fb-streak">🔥 '+G.streak+' seguidas!</div>':'')+
+    (!ok&&G.lost>=2?'<div class="fb-streak">Sequência de '+G.lost+' interrompida</div>':'')+
+    '<div class="fb-card"><div class="fb-right">Resposta certa: <b>'+q.o[q.c]+'</b></div><div>💡 '+q.e+'</div></div>'+
+    '<button class="gbtn" id="gnext">'+(end?'Ver resultado 🏆':last?'Ver placar ➜':'Próxima ➜')+'</button></div>';
+  stage(h,ok?"ok":"no"); $("gnext").onclick=gGoNext;
+}
+function gGoNext(){
+  G.qi++;
+  if(G.qi<PHASES[G.ph].qs.length){askQ();return;}
+  G.ph++; G.qi=0;
+  if(G.ph<PHASES.length)phaseIntro(); else gEnd();
+}
+var MEDALS={g:["🥇","Ouro"],s:["🥈","Prata"],b:["🥉","Bronze"]};
+function gEnd(){
+  var med=G.hits>=Math.ceil(TOTALQ*0.83)?"g":G.hits>=Math.ceil(TOTALQ*0.61)?"s":"b", M=MEDALS[med], ini=esc(G.name.charAt(0).toUpperCase());
+  var temas=[], revs={};
+  G.wrong.forEach(function(q){if(temas.indexOf(q.t)<0){temas.push(q.t);revs[q.t]=q.r;}});
+  var msg=G.name+" fez "+fmtN(G.score)+" pontos no Jogo VANTIS ("+G.hits+"/"+TOTALQ+" acertos, medalha de "+M[1].toLowerCase()+" "+M[0]+")."+(temas.length?" Revisar: "+temas.join(", "):" Gabaritou!");
+  var pod=["s","g","b"].map(function(m){var me=m===med;
+    return '<div class="pd '+m+'"><div class="av'+(me?'':' empty')+'">'+ini+'</div><div class="pd-n">'+(me?esc(G.name):'')+'</div><div class="blk">'+MEDALS[m][0]+'</div></div>';}).join("");
+  var h='<div class="g-top"><span class="g-ph">Fim de jogo</span><span class="g-sc">⭐ '+fmtN(G.score)+'</span><button class="g-x" id="gx" aria-label="Sair do jogo">✕</button></div>'+
+    '<div class="podium">'+pod+'</div>'+
+    '<div class="g-final"><div class="g-medal">'+M[0]+' Medalha de '+M[1].toLowerCase()+'</div>'+
+    '<div class="stats"><div><b>'+fmtN(G.score)+'</b><span>pontos</span></div><div><b>'+G.hits+'/'+TOTALQ+'</b><span>acertos</span></div><div><b>🔥 '+G.best+'</b><span>maior sequência</span></div></div>'+
+    (temas.length?'<div class="label">Temas para revisar</div><ul>'+temas.map(function(t){return '<li><b>'+t+'</b><br><span class="muted">'+revs[t]+'</span></li>';}).join("")+'</ul>':'<p style="text-align:center">Nenhum erro. Pronto para a banca!</p>')+
+    '<div class="label">Mensagem para o WhatsApp</div><div class="one">'+esc(msg)+'</div></div>'+
+    '<button class="gbtn y" id="gcopy">📋 Copiar resultado</button><div class="g-copied" id="gcopied"></div>'+
+    '<button class="gbtn" id="gagain">🔁 Jogar de novo</button><button class="gbtn ghost" id="gout">Sair do jogo</button>';
+  stage(h,"");
+  $("gcopy").onclick=function(){copyText(msg,"gcopied");};
+  $("gagain").onclick=function(){gameStart(G.name);};
+  $("gout").onclick=gameExit;
+  confetti(med==="g"?180:110);
+}
+function confetti(n){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.createElement("canvas"); c.className="confetti"; document.body.appendChild(c);
+  var ctx=c.getContext("2d"), W=c.width=innerWidth, H=c.height=innerHeight;
+  var cols=["#d93a40","#2f6fe0","#ffd34d","#23824a","#ffffff","#b18cff"], P=[];
+  for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.7,w:6+Math.random()*6,h:8+Math.random()*8,vx:-1.5+Math.random()*3,vy:2+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[i%cols.length]});
+  var t0=performance.now();
+  (function f(now){
+    var el=now-t0; ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=el>3200?Math.max(0,1-(el-3200)/1000):1;
+    P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    if(el<4200)requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+gameHome();
+
+provaStart();
+</script>
+</body>
+</html>
